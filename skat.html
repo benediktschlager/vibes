@@ -30,7 +30,13 @@ header{background:#103c33;color:white}
 .bar a{text-decoration:none;display:flex;align-items:center;gap:10px}
 h1,h2,.value{font:600 34px/1.1 Fraunces,Georgia,serif;margin:0}
 h2{font-size:clamp(25px,5vw,33px);margin-bottom:20px}
-#prefs{background:#ffffff0b;border-color:#ffffff40;font-size:13px;min-height:38px;color:white}
+.choices{display:flex;gap:3px;background:#082e27;border-radius:11px;padding:3px}
+.choices button{background:transparent;color:#e5eee8;border:0;min-height:36px;font-size:14px;padding:5px 8px;flex:auto;border-radius:8px}
+.choices button[aria-pressed=true]{background:#f8d894;color:#193e35}
+#deck{margin-left:auto}
+.bar .info{color:white;border-color:#acc9bd;flex:none;margin:0}
+@media(max-width:420px){.choices button{font-size:13px;padding:4px}.bar{gap:5px}h1{font-size:27px}}
+@media(max-width:340px){.inner{width:calc(100% - 16px)}#deck button{font-size:12px}}
 nav a{flex:1;text-align:center;padding:11px 0;text-decoration:none;color:#c1d6ce;font-weight:600;border-bottom:3px solid transparent;font-size:15px}
 nav a[aria-current]{color:white;border-color:#edc77e}
 section{padding:24px 0 40px}
@@ -66,7 +72,7 @@ small,.hint,#status{color:var(--quiet);font-size:14px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .row>*{min-width:0}
 #entry .readout{padding:16px 0;font-weight:700}
-#save,#done{width:100%;background:var(--green);color:white}
+#save{width:100%;background:var(--green);color:white}
 #scores{margin:12px 0}
 #scores label{font-size:13px;padding:4px 0}
 #scores input{width:54%;margin:0}
@@ -121,14 +127,13 @@ h2{margin-bottom:14px}
 </style></head>
 <body>
 <header><div class="inner">
-<div class="bar"><a href="index.html" id="home">← <h1>Skat</h1></a><button id="prefs" aria-haspopup="dialog"></button></div>
+<div class="bar"><a href="index.html" id="home">← <h1>Skat</h1></a><div class="choices" id="deck" role="group"><button value="fr"></button><button value="dd"></button></div></div>
+<div class="choices" id="language" role="group">
+<button value="de" aria-label="Deutsch">DE</button><button value="en" aria-label="English">EN</button>
+<button value="mv">Mostviertel</button><button value="wi">Wien</button><button value="ti">Tirol</button>
+</div>
 <nav><a href="#calc" data-msg="calcLink"></a><a href="#block" data-msg="blockLink"></a><a href="#rules" data-msg="rulesLink"></a></nav>
 </div></header>
-<dialog id="settings"><h2 data-msg="settings"></h2><div class="settings">
-<label><span id="languageLabel">Sprache</span><select id="language"><option value="de">Deutsch</option><option value="en">English</option><option value="mv">Mostviertlerisch</option><option value="wi">Wienerisch</option><option value="ti">Tirolerisch</option></select></label>
-<label><span id="deckLabel">Kartenblatt</span><select id="deck"><option value="fr">Französisch</option><option value="dd">Doppeldeutsch</option></select></label>
-</div>
-<button id="done" data-msg="done"></button></dialog>
 <main>
 <section id="calc">
 <h2><span data-msg="calcTitle"></span></h2>
@@ -223,7 +228,7 @@ function translations(lang,dd){
     scoreHelp:t('Prüfe vor dem Eintragen die Spitzen einschließlich Skat. Wer eine Ansage verfehlt oder überreizt, verliert auch mit 61 Augen.','Before recording, count matadors including the skat. Missing an announcement or overbidding loses even with 61 card points.','Zähl vorm Eintragn die Spitzn samt Skat. Verfehlst die Ansag oder reizt z’hoch, verlierst a mit 61 Augn.'),
     bidValue:t('Reizwert','Bid value','Reizwert'),people:t('Namen und Spielerzahl','Names and players','Namen und Leit'),
     newGame:t('Spiel auswählen →','Choose game →','Spü aussuachn →','Spü aussuchen →','Spiel aussuachn →'),
-    names,settings:t('Einstellungen','Settings','Einstellungen'),done:t('Fertig','Done','Passt'),
+    names,
     next:t('Abrechnen →','Score →','Abrechnen →'),edit:t('Ändern','Edit','Ändern'),
     none:t('Keine Trümpfe','No trumps','Kane Trümpf','Kane Trümpf','Koane Trümpf'),reset:t('Zurücksetzen','Reset','Zrucksetzn'),
     pick:t('Tippe deine Trümpfe an. Wir zählen die Spitzen.','Tap your trumps to count matadors.','Tipp deine Trümpf an. Mir zähln die Spitzn.','Tipp deine Trümpf an. Wir zähln die Spitzn.','Tipp deine Trümpf an. Mir zähln die Spitzn.'),
@@ -422,7 +427,8 @@ for(const id of Object.keys(helpTopics)){
   button.id=id+'Info'
   button.textContent='i'
   button.setAttribute('aria-haspopup','dialog')
-  if(field.tagName==='SELECT'){
+  if(id==='deck')field.after(button)
+  else if(field.tagName==='SELECT'){
     const label=field.parentElement
     const box=document.createElement('div')
     label.before(box)
@@ -450,7 +456,7 @@ function suitIcon(i){
   icon.className='symbol'
   icon.setAttribute('aria-hidden','true')
   if(i>=4) icon.textContent=i===4?'G':'Ø'
-  else if($('deck').value==='dd') icon.append($('suitArt').content.querySelectorAll('svg')[[1,0,2,3][i]].cloneNode(true))
+  else if(state.deck==='dd') icon.append($('suitArt').content.querySelectorAll('svg')[[1,0,2,3][i]].cloneNode(true))
   else{
     icon.textContent=words.symbols[i]
     if(i<2)icon.classList.add('red')
@@ -481,7 +487,7 @@ function drawCards(){
   if(game<4)ranks.push(...words.trumpOrder.split(' '))
   ranks.forEach((rank,i)=>{
     const b=document.createElement('button'), suit=i<4?3-i:game
-    if(suit<2 && $('deck').value==='fr')b.classList.add('red')
+    if(suit<2 && state.deck==='fr')b.classList.add('red')
     b.append(rank,suitIcon(suit))
     b.setAttribute('aria-label',words.names[suit]+' '+rank)
     b.onclick=()=>{
@@ -516,39 +522,82 @@ function page(){
   window.scrollTo(0,0)
 }
 window.onhashchange=page
-$('prefs').onclick=()=>$('settings').showModal()
-$('done').onclick=()=>$('settings').close()
-
+window.onpopstate=page
+function navigate(hash){
+  if(location.hash!==hash)history.pushState(null,'',hash)
+  page()
+}
+for(const link of document.querySelectorAll('a[href^="#"]')){
+  link.onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+    event.preventDefault()
+    navigate(link.hash)
+  }
+}
 function localize(){
   const ids=['mode','tops','result']
   const values=ids.map(id=>$(id).value)
-  words=translations($('language').value,$('deck').value==='dd')
-  document.documentElement.lang=$('language').value==='en'?'en':'de-AT'
+  words=translations(state.language,state.deck==='dd')
+  document.documentElement.lang=state.language==='en'?'en':'de-AT'
   document.title='Skat · '+words.back.slice(2)
   document.querySelectorAll('[data-msg]').forEach(el=>el.textContent=words[el.dataset.msg])
   document.querySelector('[data-msg=tops]').textContent=words.hand
-  $('languageLabel').textContent=words.language
-  $('deckLabel').textContent=words.deck
-  for(const id of ['game','deck','count']){
+  for(const id of ['language','deck']){
+    $(id).setAttribute('aria-label',words[id])
+    Array.from($(id).children).forEach((button,i)=>{
+      button.setAttribute('aria-pressed',button.value===state[id])
+      if(id==='deck')button.textContent=words.decks[i]
+    })
+  }
+  for(const id of ['game','count']){
     Array.from($(id).options).forEach((opt,i)=>opt.textContent=words[id+'s'][i])
   }
-  $('prefs').textContent=$('language').selectedOptions[0].text+' · '+$('deck').selectedOptions[0].text+' ⚙'
   $('home').setAttribute('aria-label',words.back)
   for(const id of Object.keys(helpTopics)){
     const title=id==='count'?words.table:id==='points'?words.scoreTitle:words[id]
     $(id+'Info').setAttribute('aria-label','Info · '+title)
   }
-  $('closeHelp').setAttribute('aria-label',$('language').value==='en'?'Close':'Schließen')
+  $('closeHelp').setAttribute('aria-label',state.language==='en'?'Close':'Schließen')
   setup()
   ids.forEach((id,i)=>{if(values[i]) $(id).value=values[i]})
   drawCards()
   render()
 }
 for(const id of ['language','deck']){
-  if(Array.from($(id).options).some(o=>o.value===state[id])) $(id).value=state[id]
-  $(id).onchange=()=>{state[id]=$(id).value;localize();persist()}
+  const buttons=Array.from($(id).children)
+  if(!buttons.some(b=>b.value===state[id]))state[id]=buttons[0].value
+  for(const button of buttons)button.onclick=()=>{
+    if(state[id]===button.value)return
+    state[id]=button.value
+    localize()
+    persist()
+  }
 }
-$('next').onclick=()=>{location.hash='block'}
+
+// Only reversible actions fire on press. Keep native clicks for keyboard and assistive input.
+const instant='.choices button, nav a, #games button, #cards button, .info, #closeHelp, #none, #next, #start, .summary a, summary'
+let pressed=null
+document.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary)return
+  pressed=null
+  if(event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return
+  const control=event.target.closest(instant)
+  if(!control || control.disabled)return
+  pressed=event.pointerId
+  control.click()
+},true)
+// Release may land on a different element after the view changes.
+document.addEventListener('click',event=>{
+  if(pressed===null || !event.isTrusted || !event.detail)return
+  if(event.pointerId>0 && event.pointerId!==pressed)return
+  pressed=null
+  event.preventDefault()
+  event.stopImmediatePropagation()
+},true)
+document.addEventListener('pointercancel',event=>{
+  if(event.pointerId===pressed)pressed=null
+},true)
+$('next').onclick=()=>{navigate('#block')}
 localize()
 page()
 </script></body></html>
