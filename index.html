@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kartentisch</title>
-<meta name="description" content="Regeln und Spielblöcke für österreichische Kartenspiele: Herzeln und Russisch Schnapsen.">
+<meta name="description" content="Regeln und Spielblöcke für Herzeln, Russisch Schnapsen und Skat.">
 <meta name="theme-color" content="#5b1420">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c42430' d='M12 21.3c-.3 0-.6-.1-.8-.3C8.3 18.7 2.4 14.3 2.4 8.9c0-3 2.4-5.4 5.3-5.4 1.8 0 3.3.9 4.3 2.4 1-1.5 2.5-2.4 4.3-2.4 2.9 0 5.3 2.4 5.3 5.4 0 5.4-5.9 9.8-8.8 12.1-.2.2-.5.3-.8.3z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +54,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,9vw,80px
   box-shadow:var(--shadow-sm);color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s;min-width:0}
 .game:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-2)}
 .game:focus-visible{outline:2.5px solid #2a78d6;outline-offset:3px}
-.game.feat{border-top:5px solid var(--accent)}
+.game.feat{grid-column:1/-1;border-top:5px solid var(--accent)}
 .fan{display:flex;align-items:flex-end;height:78px;padding-left:4px}
 .pc{--cw:52px;position:relative;display:inline-grid;place-items:center;flex:none;width:var(--cw);height:calc(var(--cw)*1.42);border-radius:8px;
   background:var(--paper);border:1px solid var(--paper-line);box-shadow:0 3px 8px rgba(0,0,0,.16);color:#2b2119}
@@ -86,7 +86,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,9vw,80px
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Österreichische Kartenspiele</div>
+    <div class="eyebrow">Kartenspiele</div>
     <h1>Kartentisch</h1>
     <p>Regeln zum Nachschlagen und Spielblöcke zum Mitschreiben – damit am Tisch niemand mehr streiten muss. Fast niemand.</p>
     <div class="suits" aria-hidden="true">
@@ -98,8 +98,8 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,9vw,80px
   </header>
 
   <main class="games">
-    <a class="game feat" href="herzeln.html">
-      <span class="badge">Neu</span>
+    <a class="game" href="herzeln.html">
+
       <div class="fan" aria-hidden="true">
         <span class="pc red"><b>K</b><svg viewBox="0 0 24 24"><path fill="#c42430" d="M12 21.3c-.3 0-.6-.1-.8-.3C8.3 18.7 2.4 14.3 2.4 8.9c0-3 2.4-5.4 5.3-5.4 1.8 0 3.3.9 4.3 2.4 1-1.5 2.5-2.4 4.3-2.4 2.9 0 5.3 2.4 5.3 5.4 0 5.4-5.9 9.8-8.8 12.1-.2.2-.5.3-.8.3z"/></svg></span>
         <span class="pc red"><b>U</b><svg viewBox="0 0 24 24"><path fill="#c42430" d="M12 21.3c-.3 0-.6-.1-.8-.3C8.3 18.7 2.4 14.3 2.4 8.9c0-3 2.4-5.4 5.3-5.4 1.8 0 3.3.9 4.3 2.4 1-1.5 2.5-2.4 4.3-2.4 2.9 0 5.3 2.4 5.3 5.4 0 5.4-5.9 9.8-8.8 12.1-.2.2-.5.3-.8.3z"/></svg></span>
@@ -121,6 +121,14 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,9vw,80px
       <p>Regeln, Farben, Ansagen und ein kleiner Punktezähler für die ostösterreichische Variante.</p>
       <div class="tags"><span>Ansagen</span><span>Punktezähler</span><span>DE · FR</span></div>
       <span class="go">Öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="game feat" href="skat.html">
+      <span class="badge">Neu</span>
+      <div class="fan" aria-hidden="true"><span class="pc" style="font-size:32px;padding-top:10px;color:#a71d29"><b>B</b>♥</span><span class="pc" style="font-size:32px;padding-top:10px;color:#25201b"><b>B</b>♠</span><span class="pc" style="font-size:32px;padding-top:10px;color:#25201b"><b>B</b>♣</span></div>
+      <h2>Skat</h2>
+      <p>18, 20, 22 – weg? Reizwert prüfen, die Buben sortieren und nach dem letzten Stich direkt abrechnen.</p>
+      <div class="tags"><span>3–4 Spieler</span><span>Reizwertrechner</span><span>Spielblock</span></div>
+      <span class="go">Öffnen →</span>
     </a>
   </main>
 

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skat · Kartentisch</title>
+<meta name="description" content="Skatregeln, Reizwertrechner und Spielblock.">
+<meta name="theme-color" content="#5b1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c42430' d='M12 21.3c-.3 0-.6-.1-.8-.3C8.3 18.7 2.4 14.3 2.4 8.9c0-3 2.4-5.4 5.3-5.4 1.8 0 3.3.9 4.3 2.4 1-1.5 2.5-2.4 4.3-2.4 2.9 0 5.3 2.4 5.3 5.4 0 5.4-5.9 9.8-8.8 12.1-.2.2-.5.3-.8.3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3ede3;--surface:#fffcf7;--surface-2:#f8f2e8;--ink:#231c17;--ink-2:#584e44;--muted:#857a6d;--line:#e4d9c7;--line-2:#d2c4ad;
+  --accent:#a8262f;--accent-soft:#f7e2de;--gold:#9a6b12;--gold-soft:#f6ebcf;
+  --paper:#fffdf6;--paper-line:#d6c8ae;--hero-1:#7a1a27;--hero-2:#2a0b10;
+  --shadow-sm:0 1px 2px rgba(45,28,12,.05),0 2px 10px rgba(45,28,12,.05);
+  --shadow:0 2px 6px rgba(45,28,12,.06),0 14px 34px rgba(45,28,12,.10);
+  --font-display:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --font-ui:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#13100d;--surface:#1e1915;--surface-2:#26201b;--ink:#f3ece2;--ink-2:#cdc1b1;--muted:#9c9182;--line:#352d25;--line-2:#4a3f33;
+    --accent:#ec7a83;--accent-soft:#3a1d20;--gold:#e2b24f;--gold-soft:#382d15;
+    --paper:#f6efe1;--paper-line:#c9bba1;--hero-1:#5a1220;--hero-2:#18070b;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow:0 2px 6px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#13100d;--surface:#1e1915;--surface-2:#26201b;--ink:#f3ece2;--ink-2:#cdc1b1;--muted:#9c9182;--line:#352d25;--line-2:#4a3f33;
+  --accent:#ec7a83;--accent-soft:#3a1d20;--gold:#e2b24f;--gold-soft:#382d15;
+  --paper:#f6efe1;--paper-line:#c9bba1;--hero-1:#5a1220;--hero-2:#18070b;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow:0 2px 6px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-ui);-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 56px}
+.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:30px 28px 34px;color:#fbf1e6;
+  background:radial-gradient(130% 150% at 0% 0%,var(--hero-1) 0%,var(--hero-2) 75%);box-shadow:var(--shadow)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 18.6s-5.6-3.6-5.6-7.6c0-2.1 1.5-3.5 3.2-3.5 1 0 1.9.5 2.4 1.3.5-.8 1.4-1.3 2.4-1.3 1.7 0 3.2 1.4 3.2 3.5 0 4-5.6 7.6-5.6 7.6z'/%3E%3C/svg%3E")}
+.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:650;color:#f1cdbf}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,9vw,80px);line-height:.95;margin:8px 0 12px;letter-spacing:-.025em}
+.hero p{margin:0;max-width:46ch;color:#efd8cc;font-size:17px}
+.fan{display:flex;align-items:flex-end;height:78px;padding-left:4px}
+.pc{--cw:52px;position:relative;display:inline-grid;place-items:center;flex:none;width:var(--cw);height:calc(var(--cw)*1.42);border-radius:8px;
+  background:var(--paper);border:1px solid var(--paper-line);box-shadow:0 3px 8px rgba(0,0,0,.16);color:#2b2119}
+.pc b{position:absolute;top:4px;left:6px;font:800 15px/1 var(--font-display)}
+.pc.red b{color:#a71d29}
+.pc svg{width:62%;margin-top:26%}
+.pc:not(:first-child){margin-left:-30px}
+.pc:nth-child(1){transform:rotate(-10deg) translateY(3px)}
+.pc:nth-child(3){transform:rotate(10deg) translateY(3px)}
+@media (max-width:680px){
+  .hero{padding:24px 20px 28px;border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.wrap{max-width:800px}
+section{background:var(--surface);padding:clamp(14px,4vw,26px);border:1px solid var(--line);border-radius:20px;margin-top:16px;box-shadow:var(--shadow-sm)}
+h2{font:800 28px var(--font-display);margin:0 0 12px}
+a,summary,strong{color:var(--accent)}
+.hero a{color:inherit}
+.hero .fan{float:right;margin:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label,small{font-size:14px;color:var(--ink-2)}
+button,select,input{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--ink);max-width:100%}
+select,input{display:block;width:100%;margin-top:4px}
+button,summary,select{cursor:pointer}
+summary{font-weight:bold;padding:10px 0}
+details+details{border-top:1px solid var(--line)}
+output{display:block;background:var(--gold-soft);color:var(--gold);padding:14px;border-radius:12px;margin:14px 0;font-weight:bold}
+#save{background:var(--accent);color:var(--bg);width:100%;font-weight:bold}
+#scores{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#scores label{flex:1 1 125px;min-width:0}
+#scores strong{display:block;font:800 26px var(--font-display)}
+li{overflow-wrap:anywhere;padding:5px}
+[hidden]{display:none}
+@media(max-width:480px){.hero .fan{margin:0;transform:scale(.8)}.row{grid-template-columns:1fr}}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="fan" aria-hidden="true"><span class="pc" style="font-size:32px;padding-top:10px;color:#a71d29"><b>B</b>♥</span><span class="pc" style="font-size:32px;padding-top:10px;color:#25201b"><b>B</b>♠</span><span class="pc" style="font-size:32px;padding-top:10px;color:#25201b"><b>B</b>♣</span></div>
+<a class="eyebrow" href="index.html">← Kartentisch</a>
+<h1>Skat</h1><p>32 Karten · 3 aktive Spieler · 120 Augen</p>
+<p style="margin-top:16px"><a href="#calc">Reizwert</a> · <a href="#block">Spielblock</a> · <a href="#rules">Regeln</a></p></header>
+<section id="calc">
+<h2>Wie weit kann ich reizen?</h2>
+<div class="row">
+<label>Spiel<select id="game"><option value="9">♦ Karo</option><option value="10">♥ Herz</option><option value="11">♠ Pik</option><option value="12">♣ Kreuz</option><option value="24">Grand</option><option value="0">Null</option></select></label>
+<label>Spielweise<select id="mode"></select></label>
+<label id="topsLabel">Spitzen (mit oder ohne)<select id="tops"></select></label>
+<label>Letztes Gebot<select id="bid"></select></label>
+</div>
+<output id="plan"></output>
+<details id="tip"><summary>Wie zähle ich die Spitzen?</summary>
+<p>Beginne beim Kreuz-Buben und gehe in dieser Reihenfolge weiter:</p>
+<b id="order"></b>
+<p>Hast du den Kreuz-Buben, zähle die lückenlose Reihe deiner höchsten Trümpfe. Fehlt er, zähle die fehlenden bis zum ersten eigenen Trumpf. Beide zählen gleich. Bei Grand zählen nur die vier Buben.</p>
+<p>Beispiel mit Kreuz- und Pik-Bube, aber ohne Herz-Bube im Herzspiel: Mit zwei, Spiel drei. Das ergibt 3 × 10 = 30. Für die Abrechnung zählt der Skat mit, auch bei Hand. Prüfe die Spitzen nach dem Spiel erneut.</p></details>
+</section>
+<section id="block"><h2>Spielblock</h2>
+<label>Tisch<select id="count"><option value="3">3 Spieler</option><option value="4">4 Spieler · Geber setzt aus</option></select></label>
+<div id="scores"></div>
+<form id="entry">
+<div class="row">
+<label>Alleinspieler<select id="solo"></select></label>
+<label>Ergebnis<select id="result"></select></label>
+</div>
+<output id="points"></output>
+<button id="save">Spiel eintragen</button>
+</form>
+<p><small id="status">Einfache Wertung ohne Turnierboni. Dieser Browser speichert den Block. Die Tischgröße bleibt bis zum Ende der Liste fest.</small></p>
+<ol id="history" reversed></ol>
+<button id="undo">Letztes Spiel zurücknehmen</button> <button id="clear">Neue Liste</button>
+</section>
+<section id="rules"><h2>Regeln am Tisch</h2>
+<details open><summary>Geben und reizen</summary>
+<p>Von jeder Farbe braucht ihr 7 bis Ass. Der Geber verteilt im Uhrzeigersinn je drei Karten, legt zwei verdeckt als Skat ab und gibt je vier, dann drei. Zu viert pausiert der Geber. Nach jedem Spiel wechselt er nach links.</p>
+<p>Links vom Geber sitzt Vorhand. Mittelhand bietet zuerst, Vorhand hält oder passt. Wer bietet, muss nach einem gehaltenen Gebot erhöhen oder passen. Danach reizt Hinterhand gegen den Verbliebenen. Die Stufen stehen oben unter „Letztes Gebot“. Passen beide Herausforderer, darf Vorhand für 18 spielen oder ebenfalls passen. Dann wird neu gegeben.</p>
+<p>Der Alleinspieler nimmt den Skat auf und drückt zwei beliebige Karten verdeckt oder lässt ihn als Handspiel liegen. Danach sagt er sein Spiel an. Bei Ouvert legt er vor dem ersten Ausspiel alle zehn Karten offen.</p></details>
+<details><summary>Trumpf und Stichfolge</summary>
+<p>Vorhand spielt aus. Bediene die angespielte Farbe oder Trumpf, wenn du kannst. Sonst darfst du trumpfen oder abwerfen. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Wer den Stich macht, spielt weiter.</p>
+<p><b>Farbe</b> · Die Buben ♣ ♠ ♥ ♦ sind in dieser Reihenfolge die höchsten Trümpfe. Darunter folgt die gewählte Farbe mit A 10 K D 9 8 7. Die anderen Farben haben dieselbe Reihenfolge ohne Buben.</p>
+<p><b>Grand</b> · Nur die vier Buben sind Trumpf. Bei Farbe und Grand gehören sie ausschließlich zum Trumpf.</p>
+<p><b>Null</b> · Kein Trumpf. Jede Farbe zählt von hoch nach tief A K D B 10 9 8 7. Der Alleinspieler darf keinen Stich machen.</p></details>
+<details><summary>Augen und Spielwert</summary>
+<p>Ass 11 · Zehn 10 · König 4 · Dame 3 · Bube 2 · Rest 0. Bei Farbe und Grand zählt der Skat für den Alleinspieler. Er braucht mindestens 61 Augen, der Gegenpartei reichen 60. Mit höchstens 30 Augen ist eine Partei Schneider, ohne Stich Schwarz. Ein Stich ohne Augen ist trotzdem ein Stich.</p>
+<p>Grundwerte sind ♦ 9, ♥ 10, ♠ 11, ♣ 12 und Grand 24. Der Spielwert ist Grundwert × (Spitzen + Stufen). Spiel zählt eine Stufe, Hand, Schneider und Schwarz je eine weitere. Nur bei Hand darfst du Schneider oder Schwarz ansagen. Jede Ansage erhöht den Faktor um eins. Schwarz angesagt schließt Schneider angesagt ein. Ouvert verlangt alle Stiche und zählt noch eine Stufe mehr.</p>
+<p>Null hat feste Werte von 23, Hand 35, Ouvert 46 und Ouvert Hand 59. Verlorene Spiele zählen doppelt negativ. Bleibt der Spielwert unter dem Gebot, verlierst du bei Farbe oder Grand mindestens das Doppelte des nächsten ausreichenden Vielfachen des Grundwerts.</p></details>
+<p><a href="https://dskv.de/app/uploads/sites/43/2022/11/ISkO-2022.pdf">Internationale Skatordnung (PDF)</a></p></section></main>
+<script>
+const $ = id => document.getElementById(id)
+const key = 'kartentisch.skat.v1'
+let state = {names:['Anna','Ben','Clara','David'], count:3, rounds:[]}
+try { state = JSON.parse(localStorage.getItem(key)) || state } catch {}
+function persist(){
+  try { localStorage.setItem(key,JSON.stringify(state)) }
+  catch { $('status').textContent='Speichern nicht möglich. Die Liste bleibt nur bis zum Schließen der Seite erhalten.' }
+}
+function options(id,labels){
+  $(id).replaceChildren(...labels.map((label,i)=>new Option(label,i)))
+}
+const bids = new Set([23,35,46,59])
+for(const base of [9,10,11,12,24]){
+  for(let n=2;n<=(base===24?11:18);n++) bids.add(base*n)
+}
+for(const bid of [...bids].sort((a,b)=>a-b)) $('bid').add(new Option(bid,bid))
+function setup(){
+  const base=+$('game').value
+  const old=+$('tops').value || 1
+  options('mode',base ? ['Mit Skataufnahme','Hand','Hand · Schneider angesagt','Hand · Schwarz angesagt','Hand · Ouvert'] : ['Mit Skataufnahme','Hand','Ouvert','Ouvert Hand'])
+  $('topsLabel').hidden=!base
+  $("tip").hidden=!base
+  $('order').textContent='♣B → ♠B → ♥B → ♦B'+(base===24?'':' → Trumpf-Ass → 10 → K → D → 9 → 8 → 7')
+  $('tops').replaceChildren()
+  const max=base===24?4:11
+  for(let i=1;i<=max;i++) $('tops').add(new Option(i,i))
+  $('tops').value=Math.min(old,max)
+  options('result',base ? ['61–89 Augen','90+ · Gegner Schneider','Alle Stiche · Gegner Schwarz','31–60 Augen','0–30 · selbst Schneider','Kein Stich · selbst Schwarz'] : ['Kein Stich','Stich erhalten'])
+  calculate()
+}
+function calculate(){
+  const base=+$('game').value, mode=+$('mode').value, bid=+$('bid').value
+  const tops=+$('tops').value, r=+$('result').value
+  const target=[0,0,1,2,2][mode]
+  const factor=tops+[1,2,4,6,7][mode]
+  const plan=base?base*factor:[23,35,46,59][mode]
+  const value=base?plan+base*Math.max(0,r%3-target):plan
+  const over=bid>value
+  const won=!over && (base?r<3 && r>=target:r===0)
+  const score=won?value:-2*(over && base?Math.ceil(bid/base)*base:value)
+  $('plan').textContent='Geplanter Spielwert · '+(base?base+' × '+factor+' = ':'')+plan+
+    (bid>plan?' · Gebot liegt darüber':'')+(base?' · Skat kann Spitzen ändern':'')
+  $('save').disabled=!base && over
+  $('points').textContent=!base && over?'Null unter dem Gebot ist unzulässig. Wähle das abzurechnende Farb- oder Grandspiel und trage den Verlust ein.':
+    (over?'Überreizt':won?'Gewonnen':'Verloren')+' · '+(won?'+': '−2 × '+(-score/2)+' = ')+score+' Punkte'
+  return score
+}
+function nameAt(i){return state.names[i].trim() || 'Spieler '+(i+1)}
+function players(){
+  const old=$('solo').selectedIndex
+  options('solo',Array.from({length:state.count},(_,i)=>nameAt(i)))
+  $('solo').selectedIndex=Math.max(0,Math.min(old,state.count-1))
+}
+function render(){
+  const rows=state.rounds
+  $('count').value=state.count
+  $('count').disabled=!!rows.length
+  $('undo').hidden=$('clear').hidden=!rows.length
+  $('scores').replaceChildren()
+  for(let i=0;i<state.count;i++){
+    const label=document.createElement('label'), input=document.createElement('input'), total=document.createElement('strong')
+    input.value=state.names[i]
+    input.maxLength=24
+    input.oninput=()=>{state.names[i]=input.value; players(); historyList(); persist()}
+    total.textContent=rows.reduce((sum,row)=>sum+(row.player===i?row.score:0),0)
+    label.append('Platz '+(i+1),input,total)
+    $('scores').append(label)
+  }
+  players()
+  historyList()
+}
+function historyList(){
+  $('history').replaceChildren(...state.rounds.slice().reverse().map(row=>{
+    const item=document.createElement('li')
+    item.textContent=nameAt(row.player)+' · '+row.info+' · '+(row.score>0?'+':'')+row.score
+    return item
+  }))
+}
+$('count').onchange=()=>{state.count=+$('count').value;render();persist()}
+$('game').onchange=setup
+for(const id of ['mode','tops','bid','result']) $(id).onchange=calculate
+$('entry').onsubmit=e=>{
+  e.preventDefault()
+  const score=calculate()
+  if($('save').disabled)return
+  const info=['game','mode','result'].map(id=>$(id).selectedOptions[0].text).join(' · ')+' · gereizt '+$('bid').value
+  state.rounds.push({player:+$('solo').value,score,info})
+  persist();render()
+}
+$('undo').onclick=()=>{state.rounds.pop();persist();render()}
+$('clear').onclick=()=>{if(confirm('Alle Spiele dieser Liste löschen? Die Namen bleiben erhalten.')){state.rounds=[];persist();render()}}
+setup()
+render()
+</script></body></html>
