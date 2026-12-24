@@ -82,65 +82,177 @@ output{display:block;background:var(--gold-soft);color:var(--gold);padding:14px;
 li{overflow-wrap:anywhere;padding:5px}
 [hidden]{display:none}
 @media(max-width:480px){.hero .fan{margin:0;transform:scale(.8)}.row{grid-template-columns:1fr}}
+.settings{margin-bottom:14px}
+.settings label{min-width:0;font-weight:600}
+.settings select{background:var(--surface)}
+@media(max-width:480px){.settings{grid-template-columns:1fr 1fr;gap:6px}.settings select{padding:9px 3px;font-size:15px}}
+.info{display:inline-grid;place-items:center;vertical-align:middle;border:0;border-radius:50%;width:30px;height:30px;background:var(--accent-soft);color:var(--accent);font:bold italic 19px Georgia;padding:0;margin-left:6px}
+.readout{position:relative}
+.readout output{padding-right:52px}
+.readout button{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;max-width:min(92vw,510px);max-height:85dvh;padding:22px;box-shadow:var(--shadow)}
+dialog::backdrop{background:#160b0bb3}
+dialog form{float:right;margin-left:12px}
+dialog h2{font-size:23px}
+.settings{align-items:end}
+.settings .info{width:26px;height:26px}
+.row>div{min-width:0}
+@media(max-width:390px){.settings{grid-template-columns:1fr}}
 </style></head>
 <body><main class="wrap">
+<div class="row settings">
+<label><span id="languageLabel">Sprache</span><select id="language"><option value="de">Deutsch</option><option value="en">English</option><option value="mv">Mostviertlerisch</option><option value="wi">Wienerisch</option><option value="ti">Tirolerisch</option></select></label>
+<label><span id="deckLabel">Kartenblatt</span><select id="deck"><option value="fr">Französisch</option><option value="dd">Doppeldeutsch</option></select></label>
+</div>
 <header class="hero"><div class="fan" aria-hidden="true"><span class="pc" style="font-size:32px;padding-top:10px;color:#a71d29"><b>B</b>♥</span><span class="pc" style="font-size:32px;padding-top:10px;color:#25201b"><b>B</b>♠</span><span class="pc" style="font-size:32px;padding-top:10px;color:#25201b"><b>B</b>♣</span></div>
-<a class="eyebrow" href="index.html">← Kartentisch</a>
-<h1>Skat</h1><p>32 Karten · 3 aktive Spieler · 120 Augen</p>
-<p style="margin-top:16px"><a href="#calc">Reizwert</a> · <a href="#block">Spielblock</a> · <a href="#rules">Regeln</a></p></header>
+<a class="eyebrow" href="index.html"><span data-msg="back"></span></a>
+<h1>Skat</h1><p><span data-msg="intro"></span></p>
+<p style="margin-top:16px"><a href="#calc"><span data-msg="calcLink"></span></a> · <a href="#block"><span data-msg="blockLink"></span></a> · <a href="#rules"><span data-msg="rulesLink"></span></a></p></header>
 <section id="calc">
-<h2>Wie weit kann ich reizen?</h2>
+<h2><span data-msg="calcTitle"></span></h2>
 <div class="row">
-<label>Spiel<select id="game"><option value="9">♦ Karo</option><option value="10">♥ Herz</option><option value="11">♠ Pik</option><option value="12">♣ Kreuz</option><option value="24">Grand</option><option value="0">Null</option></select></label>
-<label>Spielweise<select id="mode"></select></label>
-<label id="topsLabel">Spitzen (mit oder ohne)<select id="tops"></select></label>
-<label>Letztes Gebot<select id="bid"></select></label>
+<label><span data-msg="game"></span><select id="game"><option value="9">♦ Karo</option><option value="10">♥ Herz</option><option value="11">♠ Pik</option><option value="12">♣ Kreuz</option><option value="24">Grand</option><option value="0">Null</option></select></label>
+<label><span data-msg="mode"></span><select id="mode"></select></label>
+<label id="topsLabel"><span data-msg="tops"></span><select id="tops"></select></label>
+<label><span data-msg="bid"></span><select id="bid"></select></label>
 </div>
 <output id="plan"></output>
-<details id="tip"><summary>Wie zähle ich die Spitzen?</summary>
-<p>Beginne beim Kreuz-Buben und gehe in dieser Reihenfolge weiter:</p>
+<details id="tip"><summary data-msg="tipTitle"></summary>
+<p data-msg="tipStart"></p>
 <b id="order"></b>
-<p>Hast du den Kreuz-Buben, zähle die lückenlose Reihe deiner höchsten Trümpfe. Fehlt er, zähle die fehlenden bis zum ersten eigenen Trumpf. Beide zählen gleich. Bei Grand zählen nur die vier Buben.</p>
-<p>Beispiel mit Kreuz- und Pik-Bube, aber ohne Herz-Bube im Herzspiel: Mit zwei, Spiel drei. Das ergibt 3 × 10 = 30. Für die Abrechnung zählt der Skat mit, auch bei Hand. Prüfe die Spitzen nach dem Spiel erneut.</p></details>
+<p data-msg="tipExplain"></p>
+<p data-msg="tipExample"></p></details>
 </section>
-<section id="block"><h2>Spielblock</h2>
-<label>Tisch<select id="count"><option value="3">3 Spieler</option><option value="4">4 Spieler · Geber setzt aus</option></select></label>
+<section id="block"><h2><span data-msg="blockTitle"></span></h2>
+<label><span data-msg="table"></span><select id="count"><option value="3">3 Spieler</option><option value="4">4 Spieler · Geber setzt aus</option></select></label>
 <div id="scores"></div>
 <form id="entry">
 <div class="row">
-<label>Alleinspieler<select id="solo"></select></label>
-<label>Ergebnis<select id="result"></select></label>
+<label><span data-msg="solo"></span><select id="solo"></select></label>
+<label><span data-msg="result"></span><select id="result"></select></label>
 </div>
 <output id="points"></output>
-<button id="save">Spiel eintragen</button>
+<button id="save"><span data-msg="save"></span></button>
 </form>
-<p><small id="status">Einfache Wertung ohne Turnierboni. Dieser Browser speichert den Block. Die Tischgröße bleibt bis zum Ende der Liste fest.</small></p>
+<p><small id="status"><span data-msg="status"></span></small></p>
 <ol id="history" reversed></ol>
-<button id="undo">Letztes Spiel zurücknehmen</button> <button id="clear">Neue Liste</button>
+<button id="undo"><span data-msg="undo"></span></button> <button id="clear"><span data-msg="clear"></span></button>
 </section>
-<section id="rules"><h2>Regeln am Tisch</h2>
-<details open><summary>Geben und reizen</summary>
-<p>Von jeder Farbe braucht ihr 7 bis Ass. Der Geber verteilt im Uhrzeigersinn je drei Karten, legt zwei verdeckt als Skat ab und gibt je vier, dann drei. Zu viert pausiert der Geber. Nach jedem Spiel wechselt er nach links.</p>
-<p>Links vom Geber sitzt Vorhand. Mittelhand bietet zuerst, Vorhand hält oder passt. Wer bietet, muss nach einem gehaltenen Gebot erhöhen oder passen. Danach reizt Hinterhand gegen den Verbliebenen. Die Stufen stehen oben unter „Letztes Gebot“. Passen beide Herausforderer, darf Vorhand für 18 spielen oder ebenfalls passen. Dann wird neu gegeben.</p>
-<p>Der Alleinspieler nimmt den Skat auf und drückt zwei beliebige Karten verdeckt oder lässt ihn als Handspiel liegen. Danach sagt er sein Spiel an. Bei Ouvert legt er vor dem ersten Ausspiel alle zehn Karten offen.</p></details>
-<details><summary>Trumpf und Stichfolge</summary>
-<p>Vorhand spielt aus. Bediene die angespielte Farbe oder Trumpf, wenn du kannst. Sonst darfst du trumpfen oder abwerfen. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Wer den Stich macht, spielt weiter.</p>
-<p><b>Farbe</b> · Die Buben ♣ ♠ ♥ ♦ sind in dieser Reihenfolge die höchsten Trümpfe. Darunter folgt die gewählte Farbe mit A 10 K D 9 8 7. Die anderen Farben haben dieselbe Reihenfolge ohne Buben.</p>
-<p><b>Grand</b> · Nur die vier Buben sind Trumpf. Bei Farbe und Grand gehören sie ausschließlich zum Trumpf.</p>
-<p><b>Null</b> · Kein Trumpf. Jede Farbe zählt von hoch nach tief A K D B 10 9 8 7. Der Alleinspieler darf keinen Stich machen.</p></details>
-<details><summary>Augen und Spielwert</summary>
-<p>Ass 11 · Zehn 10 · König 4 · Dame 3 · Bube 2 · Rest 0. Bei Farbe und Grand zählt der Skat für den Alleinspieler. Er braucht mindestens 61 Augen, der Gegenpartei reichen 60. Mit höchstens 30 Augen ist eine Partei Schneider, ohne Stich Schwarz. Ein Stich ohne Augen ist trotzdem ein Stich.</p>
-<p>Grundwerte sind ♦ 9, ♥ 10, ♠ 11, ♣ 12 und Grand 24. Der Spielwert ist Grundwert × (Spitzen + Stufen). Spiel zählt eine Stufe, Hand, Schneider und Schwarz je eine weitere. Nur bei Hand darfst du Schneider oder Schwarz ansagen. Jede Ansage erhöht den Faktor um eins. Schwarz angesagt schließt Schneider angesagt ein. Ouvert verlangt alle Stiche und zählt noch eine Stufe mehr.</p>
-<p>Null hat feste Werte von 23, Hand 35, Ouvert 46 und Ouvert Hand 59. Verlorene Spiele zählen doppelt negativ. Bleibt der Spielwert unter dem Gebot, verlierst du bei Farbe oder Grand mindestens das Doppelte des nächsten ausreichenden Vielfachen des Grundwerts.</p></details>
-<p><a href="https://dskv.de/app/uploads/sites/43/2022/11/ISkO-2022.pdf">Internationale Skatordnung (PDF)</a></p></section></main>
+<section id="rules"><h2><span data-msg="rulesTitle"></span></h2>
+<details open><summary data-msg="dealTitle"></summary>
+<p data-msg="deal"></p>
+<p data-msg="bidRules"></p>
+<p data-msg="pickup"></p></details>
+<details><summary data-msg="trickTitle"></summary>
+<p data-msg="play"></p>
+<p data-msg="suit"></p>
+<p data-msg="grand"></p>
+<p data-msg="nullGame"></p></details>
+<details><summary data-msg="scoreTitle"></summary>
+<p data-msg="eyes"></p>
+<p data-msg="formula"></p>
+<p data-msg="loss"></p></details>
+<p><a href="https://dskv.de/app/uploads/sites/43/2022/11/ISkO-2022.pdf"><span data-msg="pdf"></span></a></p></section></main>
+<template id="suitArt">
+      <svg viewBox="0 0 24 24"><path fill="#e0525d" d="M12 21.3c-.3 0-.6-.1-.8-.3C8.3 18.7 2.4 14.3 2.4 8.9c0-3 2.4-5.4 5.3-5.4 1.8 0 3.3.9 4.3 2.4 1-1.5 2.5-2.4 4.3-2.4 2.9 0 5.3 2.4 5.3 5.4 0 5.4-5.9 9.8-8.8 12.1-.2.2-.5.3-.8.3z"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="4.3" r="1.8" fill="#c7962e"/><circle cx="12" cy="13.3" r="7.9" fill="#e7aa2f"/><path fill="#c42430" d="M4.8 10.2h14.4l.7 2.6H4.1z"/><path d="M8.7 17h6.6" stroke="#5b3a0c" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15.3" r="1.1" fill="#5b3a0c"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 19.4V23" stroke="#5aa85c" stroke-width="1.7" stroke-linecap="round"/><path fill="#3f8f41" d="M12 1.8c4.2 2.8 7.4 6.6 7.4 10.8 0 4-3.1 6.8-7.4 7.6-4.3-.8-7.4-3.6-7.4-7.6 0-4.2 3.2-8 7.4-10.8z"/><path d="M12 5v14.2M12 9.6 9 7.4m3 2.2 3-2.2M12 13.6 8.3 11m3.7 2.6 3.7-2.6" stroke="#25602a" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12.2 4.6c.1-1.5.9-2.5 2.5-2.9" stroke="#c49a6c" stroke-width="1.5" fill="none" stroke-linecap="round"/><path fill="#d79c3d" d="M6.7 11.6h10.6c0 5.1-2.4 9.1-5.3 10.4-2.9-1.3-5.3-5.3-5.3-10.4z"/><path fill="#8a5a2f" d="M5.3 12c0-4.4 3-7.6 6.7-7.6s6.7 3.2 6.7 7.6c0 .6-.5 1-1.1 1H6.4c-.6 0-1.1-.4-1.1-1z"/></svg>
+    </template>
+<dialog id="help" aria-labelledby="helpTitle"><form method="dialog"><button id="closeHelp">✕</button></form><h2 id="helpTitle"></h2><div id="helpBody"></div></dialog>
 <script>
 const $ = id => document.getElementById(id)
 const key = 'kartentisch.skat.v1'
 let state = {names:['Anna','Ben','Clara','David'], count:3, rounds:[]}
 try { state = JSON.parse(localStorage.getItem(key)) || state } catch {}
+function translations(lang,dd){
+  const en=lang==='en'
+  const t=(de,english,mv,wi=mv,ti=mv)=>({de,en:english,mv,wi,ti}[lang]??de)
+  const symbols=['♦','♥','♠','♣']
+  const names=dd?(en?['Bells','Hearts','Leaves','Acorns']:['Schellen','Herz','Laub','Eichel']):
+    (en?['Diamonds','Hearts','Spades','Clubs']:['Karo','Herz','Pik','Kreuz'])
+  const games=names.map((n,i)=>dd?n:symbols[i]+' '+n).concat('Grand','Null')
+  const jack=dd?'U':en?'J':'B', queen=dd?'O':en?'Q':'D'
+  const lower=dd?'Unter':t('Bube','Jack','Bua','Bua','Bua')
+  const upper=dd?'Ober':t('Dame','Queen')
+  const ace=dd?t('Sau','Ace'):t('Ass','Ace')
+  const order=names.map(n=>n+' '+jack).reverse().join(' → ')
+  const trumpOrder='A 10 K '+queen+' 9 8 7'
+  const nullOrder='A K '+queen+' '+jack+' 10 9 8 7'
+  const values=names.map((n,i)=>n+' '+(9+i)).join(' · ')+' · Grand 24'
+  const eyesList=ace+' (A) 11 · '+t('Zehn','Ten','Zehna')+' 10 · '+t('König','King','Kini')+' 4 · '+upper+' ('+queen+') 3 · '+lower+' ('+jack+') 2 · '+t('Rest','Others','Rest','Rest','Rescht')+' 0.'
+  const card=t('Karten','cards','Kortn','Koatn','Kartn')
+  const eye=t('Augen','card points','Augn','Augn','Augn')
+  const play=t('Spiel','Game','Spü','Spü','Spiel')
+  const pad=t('Spielblock','Scorepad','Zum Aufschreibn','Zum Mitschreibn','Zum Aufschreibm')
+  const rules=t('Regeln','Rules','Regln','Regln','Regln')
+  const bid=t('Letztes Gebot','Final bid','Letzts Gebot','Letztes Gebot','Letschts Gebot')
+  const pickup=t('Mit Skataufnahme','Pick up the skat','Skat aufnehma','Skat nehmen','Skat aufnehmn')
+  const announced=t('angesagt','announced','augsogt','angsagt','ugsagt')
+  const noTrick=t('Kein Stich','No tricks','Koa Stich','Ka Stich','Koan Stich')
+  const all=t('Alle Stiche','All tricks','Olle Stich','Alle Stich','Olle Stich')
+  return {
+    scoreTitle:t('Augen und Spielwert','Card points and game value','Augn und Spüwert','Augn und Spüwert','Augn und Spielwert'),
+    definition:t('Spitzen sind die höchsten Trümpfe in einer lückenlosen Reihe. Du zählst ab dem ersten, nicht alle Trümpfe auf deiner Hand.','Matadors are consecutive top trumps. Start at the highest, not the total number of trumps you hold.','Spitzn san die höchstn Trümpf in ana Reih. Zähl von oben, ned alle auf da Hand.','Spitzn san die höchsten Trümpf in ana Reih. Zähl von oben, ned alle auf da Hand.','Spitzn sein die hechschtn Trümpf in oana Reih. Zähl von oben, nit olle auf dr Hand.'),
+    withTwo:t('Mit zwei','With two','Mit zwoa','Mit zwa','Mit zwoa')+' · '+names[3]+' '+lower+' ✓ · '+names[2]+' '+lower+' ✓ · '+names[1]+' '+lower+' ✗',
+    withoutTwo:t('Ohne zwei','Without two','Ohne zwoa','Ohne zwa','Ohne zwoa')+' · '+names[3]+' '+lower+' ✗ · '+names[2]+' '+lower+' ✗ · '+names[1]+' '+lower+' ✓',
+    announcements:t('Hand heißt, der Skat bleibt liegen. Schneider angesagt verlangt mindestens 90 Augen, Schwarz angesagt alle zehn Stiche. Bei Farbe und Grand ist Ouvert ein offenes Handspiel mit Pflicht zu allen Stichen. Bei Null Ouvert darfst du keinen Stich machen.','Hand leaves the skat untouched. Announced Schneider requires at least 90 card points, announced Schwarz all ten tricks. Suit or Grand Ouvert means playing Hand face up and winning every trick. Null Ouvert means taking none.','Bei Hand bleibt da Skat liegn. Sagst Schneider an, brauchst 90 Augn, bei Schwarz alle zehn Stich. Farb und Grand Ouvert spüst offen aus da Hand und musst alle Stich machen. Bei Null Ouvert darfst kan machen.'),
+    bidHelp:t('Trage das höchste gebotene oder gehaltene Gebot ein. Das ist der Mindestspielwert, keine Augenzahl. Beispiel: Bei 22 reicht ein Herzspiel für 20 nicht. Es kostet 2 × 30 = 60 Punkte.','Enter the highest bid made or held. It is the minimum game value, not card points. A Hearts game worth 20 after bidding 22 costs 2 × 30 = 60 points.','Nimm des höchste Gebot, des geboten oder ghalten worden is. Bei 22 reicht Herz um 20 nimmer. Des kost 2 × 30 = 60 Punkt.'),
+    planHelp:t('Dieser Wert gilt für deine Auswahl vor dem Spiel. Schneider und Schwarz können ihn erhöhen. Der Skat kann die Spitzen auch verringern.','This estimate uses your selections before play. Schneider or Schwarz can raise it. The skat can also reduce the number of matadors.','Des is da Wert vorm Spiel. Schneider und Schwarz machen ihn höher. Im Skat können aber Spitzn liegen, die ihn kleiner machen.'),
+    soloHelp:t('Wer das Reizen gewinnt, spielt allein gegen die beiden anderen. Wähle diesen Namen. Nur dieser Person werden Punkte gutgeschrieben oder abgezogen.','Choose the winner of the bidding. They play alone against both defenders and are the only player whose score changes.','Wer beim Reizn übrig bleibt, spielt gegen die andern zwoa. Wähl den Namen aus. Nur dort ändern sich die Punkt.'),
+    scoreHelp:t('Prüfe vor dem Eintragen die Spitzen einschließlich Skat. Wer eine Ansage verfehlt oder überreizt, verliert auch mit 61 Augen.','Before recording, count matadors including the skat. Missing an announcement or overbidding loses even with 61 card points.','Zähl vorm Eintragn die Spitzn samt Skat. Verfehlst die Ansag oder reizt z’hoch, verlierst a mit 61 Augn.'),
+    games,symbols,jack,order,trumpOrder,bid,save:t('Spiel eintragen','Record game','Spü einitrogn','Spü eintragen','Spiel eintragn'),
+    language:t('Sprache','Language','Sproch','Sprach','Sproch'),deck:t('Kartenblatt','Deck',card),
+    decks:[t('Französisch','French suits'),t('Doppeldeutsch','German suits','Doppeldeitsch')],
+    back:t('← Kartentisch','← Card table','← Kortntisch','← Koatntisch','← Kartntisch'),
+    intro:'32 '+card+' · '+t('3 aktive Spieler','3 active players','3 spün','3 spün','3 spieln')+' · 120 '+eye,
+    calcLink:t('Reizwert','Bid value'),blockLink:pad,rulesLink:rules,
+    calcTitle:t('Wie weit kann ich reizen?','How high can I bid?','Wia weit kau i reizn?','Wie hoch kann i reizn?','Wia weit kann i reizn?'),
+    game:play,mode:t('Spielweise','Contract','Wia spüst?','Wie spüst?','Wia spielsch?'),
+    tops:t('Spitzen (mit oder ohne)','Matadors (with or without)','Spitzn (mit oda ohne)','Spitzn (mit oder ohne)','Spitzn (mit oder ohne)'),
+    modes:[pickup,'Hand','Hand · Schneider '+announced,'Hand · Schwarz '+announced,'Hand · Ouvert'],
+    nullModes:[pickup,'Hand','Ouvert','Ouvert Hand'],
+    results:['61–89 '+eye,'90+ · '+t('Gegner Schneider','Defenders Schneider','De andern Schneider'),all+' · '+t('Gegner Schwarz','Defenders Schwarz','De andern Schwarz'),'31–60 '+eye,'0–30 · '+t('selbst Schneider','Declarer Schneider','söwa Schneider','selber Schneider','selber Schneider'),noTrick+' · '+t('selbst Schwarz','Declarer Schwarz','söwa Schwarz','selber Schwarz','selber Schwarz')],
+    nullResults:[noTrick,t('Stich erhalten','Took a trick','An Stich gmocht','An Stich gmacht','An Stich gmacht')],
+    plan:t('Geplanter Spielwert','Planned game value','So vü is des Spü wert','So vü is des Spü wert','So viel isch des Spiel wert'),
+    high:t('Gebot liegt darüber','Bid exceeds plan','Höher greizt','Höher greizt','Heacher greizt'),
+    warning:t('Skat kann Spitzen ändern','The skat may change the matadors','Da Skat kau de Spitzn ändern','Da Skat kann die Spitzn ändern','Dr Skat kann die Spitzn ändern'),
+    invalid:t('Das Gebot ist für Null zu hoch. Wähle das abzurechnende Farb- oder Grandspiel und trage den Verlust ein.','The bid is too high for Null. Select the applicable suit game or Grand and record the loss.','Für Null host z’hoch greizt. Schreib den Verlust als Farbspü oder Grand auf.','Für Null hast z’hoch greizt. Schreib den Verlust als Farbspü oder Grand auf.','Für Null hosch z’hoch greizt. Schreib den Verlust als Farbspiel oder Grand auf.'),
+    over:t('Überreizt','Overbid','Überreizt'),won:t('Gewonnen','Won','Gwunna','Gwonnen','Gwonnen'),lost:t('Verloren','Lost','Valuan','Valorn','Verlorn'),points:t('Punkte','points','Punkt'),
+    blockTitle:pad,table:t('Tisch','Table','Am Tisch','Am Tisch','Am Tisch'),
+    counts:[t('3 Spieler','3 players','Zu dritt','Zu dritt','Zu dritt'),t('4 Spieler · Geber setzt aus','4 players · dealer sits out','Zu viert · da Geber setzt aus','Zu viert · da Geber setzt aus','Zu viert · dr Geber setzt aus')],
+    solo:t('Alleinspieler','Declarer','Wer spüt allan?','Wer spüt allan?','Wer spielt alloan?'),
+    result:t('Ergebnis','Result','Wia is ausganga?','Wie is ausgangen?','Wia isch ausgangen?'),
+    player:t('Spieler','Player','Spieler'),seat:t('Platz','Seat','Platz'),
+    status:t('Einfache Wertung ohne Turnierboni. Die Liste bleibt in diesem Browser. Die Tischgröße ist ab dem ersten Eintrag fest.','Simple scoring without tournament bonuses. This browser saves the list. The first entry locks the player count.','Ohne Turnierbonus. Da Browser speichat de Listn. Abm erstn Spü bleibt’s gleich vü Leit.','Ohne Turnierbonus. Da Browser speichert die Listn. Nachm ersten Spü bleibt’s gleich vü Leut.','Ohne Turnierbonus. Dr Browser speichert die Liste. Abm erschten Spiel bleibts gleich viel Leit.'),
+    storage:t('Speichern fehlgeschlagen. Die Liste bleibt nur bis zum Schließen der Seite erhalten.','Storage unavailable. Closing the page will discard the list.'),
+    undo:t('Letztes Spiel zurücknehmen','Undo last game','Letzts Spü zruck','Letztes Spü zruck','Letschts Spiel zruck'),
+    clear:t('Neue Liste','New list','Neiche Listn','Neue Listn','Neie Liste'),
+    confirm:t('Alle Spiele löschen? Die Namen bleiben erhalten.','Clear all games? Names will be kept.','Olle Spü löschen? De Namen bleibn.','Alle Spü löschen? Die Namen bleibn.','Olle Spiele löschen? Die Namen bleibn.'),
+    rulesTitle:t('Regeln am Tisch','How to play','So spü ma','So spü ma','So spiel ma'),
+    pdf:t('Internationale Skatordnung (PDF)','International Skat rules (German PDF)'),
+    tipTitle:t('Wie zähle ich die Spitzen?','How do I count matadors?','Wia zöh i de Spitzn?','Wie zähl i die Spitzn?','Wia zähl i die Spitzn?'),
+    tipStart:t('Zähle vom höchsten Trumpf abwärts.','Count from the highest trump down.','Fang beim höchstn Trumpf an.','Fang beim höchsten Trumpf an.','Fang beim hechschtn Trumpf an.'),
+    tipExplain:t('Hast du den höchsten Trumpf, zähle die eigenen Trümpfe bis zur ersten Lücke. Sonst zähle die fehlenden bis zum ersten eigenen. Beides zählt gleich. Bei Grand zählen nur die vier höchsten.','If you hold the top trump, count consecutive trumps from the top. Otherwise count the missing ones until your first trump. Both count equally. Grand has only four trumps.','Host den höchstn Trumpf, zöh deine bis zur erstn Lückn. Sunst zöh de, de da föhn, bis zum erstn eigenen. Beides zöht gleich. Beim Grand gibt’s nur vier Trümpf.','Hast den höchsten Trumpf, zähl deine bis zur ersten Lückn. Sonst zähl die, die dir fehln, bis zum ersten eigenen. Beides zählt gleich. Beim Grand gibt’s nur vier Trümpf.','Hosch den hechschtn Trumpf, zähl deine bis zur erschten Lückn. Sunscht zähl die, wo dir fahln, bis zum erschten eigenen. Beides zählt gleich. Beim Grand gibt’s lei vier Trümpf.'),
+    tipExample:t('Beispiel für Herz: Du hast die ersten zwei, der dritte fehlt. Mit zwei, Spiel drei ergibt 3 × 10 = 30. Prüfe danach die Spitzen mit dem Skat, auch bei Hand.','In Hearts you hold the top two but lack the third. Two matadors plus game gives 3 × 10 = 30. Recount with the skat afterwards, even in Hand.','Bei Herz host de erstn zwoa, da dritte fehlt. Mit zwoa, Spü drei macht 3 × 10 = 30. Zöh zum Schluss den Skat mit, a bei Hand.','Bei Herz hast die ersten zwa, da dritte fehlt. Mit zwa, Spü drei macht 3 × 10 = 30. Zähl am End den Skat mit, a bei Hand.','Bei Herz hosch die erschten zwoa, dr dritte fehlt. Mit zwoa, Spiel drei macht 3 × 10 = 30. Zähl zum Schluss den Skat mit, a bei Hand.'),
+    dealTitle:t('Geben und reizen','Dealing and bidding','Gebn und reizn','Gebn und reizn','Gebm und reizn'),
+    deal:t('Pro Farbe spielt ihr von 7 bis ','Each suit runs from 7 to ','Pro Farb spüts von 7 bis ','Pro Farb spüts von 7 bis ','Pro Farb spielts von 7 bis ')+ace+'. '+t('Im Uhrzeigersinn je drei Karten geben, zwei verdeckt als Skat ablegen, dann je vier und je drei geben. Zu viert pausiert der Geber. Danach gibt der linke Nachbar.','Deal clockwise in packets of three, put two face down as the skat, then deal four each and three each. With four players the dealer sits out. The deal passes left.','Gebts reihum im Uhrzeigersinn je drei '+card+', zwoa verdeckt in Skat, dann je vier und drei. Zu viert setzt da Geber aus. Dann gibt da Nächste links.','Gebts im Uhrzeigersinn je drei Koatn, zwa verdeckt in Skat, dann je vier und drei. Zu viert setzt da Geber aus. Dann gibt da Nächste links.','Gebts im Uhrzeigersinn je drei Kartn, zwoa verdeckt in Skat, nachher je vier und drei. Zu viert setzt dr Geber aus. Nachher gibt dr Nächschte links.'),
+    bidRules:t('Links vom Geber sitzt Vorhand. Mittelhand bietet, Vorhand hält oder passt. Nach jedem Halten muss Mittelhand erhöhen oder passen. Hinterhand reizt dann gegen den Verbliebenen. Passen beide Herausforderer, darf Vorhand für 18 spielen oder passen. Passen alle, wird neu gegeben.','Forehand sits left of the dealer. Middlehand bids and forehand holds or passes. After a hold, raise or pass. Rearhand then bids against the remaining player. If neither challenger bids, forehand may play for 18 or pass for a new deal.','Links vom Geber sitzt Vorhand. Mittelhand bietet, Vorhand hält oder passt. Hält Vorhand, muaß Mittelhand höher gehn oder passen. Hinterhand reizt dann gegen den, der übrig bleibt. Passen beide Herausforderer, darf Vorhand um 18 '+t('spielen','play','spün','spün','spieln')+' oder passen. Passen alle, gebts neu.'),
+    pickup:t('Nimm den Skat auf und drücke zwei Karten verdeckt oder lass ihn für Hand liegen. Sag dann dein Spiel an. Bei Ouvert zeigst du alle zehn Karten vor dem ersten Ausspiel.','Pick up the skat and discard two cards face down, or leave it untouched for Hand. Declare your game. For Ouvert, reveal all ten cards before the first lead.','Nimm den Skat und leg zwoa '+card+' verdeckt weg oder lass ihn für Hand liegn. Sag dann dei '+play+' an. Bei Ouvert zeigst vor dem ersten Stich alle zehn '+card+'.'),
+    trickTitle:t('Trumpf und Stichfolge','Trumps and tricks','Trumpf und Stich','Trumpf und Stich','Trumpf und Stich'),
+    play:t('Vorhand spielt aus. Bediene Farbe oder Trumpf, wenn möglich. Sonst darfst du trumpfen oder abwerfen. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Wer den Stich macht, spielt weiter.','Forehand leads. Follow suit, including trumps, if possible. Otherwise trump or discard. Highest trump wins, or the highest card of the suit led if no trump was played. The winner leads next.','Vorhand fangt an. Gib Farb oder Trumpf zu, wennst kannst. Sonst darfst stechn oder abwerfn. Da höchste Trumpf gewinnt, sonst die höchste von der ausgspülten Farb. Wer sticht, is wieder dran.','Vorhand fangt an. Gib Farb oder Trumpf zu, wennst kannst. Sonst darfst stechn oder abwerfn. Da höchste Trumpf gwinnt, sonst die höchste von der angspülten Farb. Wer sticht, is wieder dran.','Vorhand fangt an. Gib Farb oder Trumpf zua, wenn’s geht. Sunscht derfsch stechn oder abwerfn. Dr hechschte Trumpf gwinnt, sunscht die hechschte von der angspielten Farb. Wer sticht, isch wieder dran.'),
+    suit:t('Farbe · Höchste Trümpfe','Suit · Top trumps','Farb · Höchste Trümpf')+' ('+jack+' = '+lower+') · '+order+'. '+t('Dann folgt die Trumpffarbe. In allen Farben gilt','The trump suit follows. Each suit ranks','Dann kummt die Trumpffarb. In jeder Farb gilt')+' · '+trumpOrder+'.',
+    grand:'Grand · '+t('Nur diese vier sind Trumpf. Bei Farbe und Grand zählen sie nie zur aufgedruckten Farbe.','Only these four are trumps. In suit games and Grand they never belong to their printed suit.','Nur die vier san Trumpf. Bei Farb und Grand zähln die nie zur aufdruckten Farb.','Nur die vier san Trumpf. Bei Farb und Grand zähln die nie zur aufdruckten Farb.','Lei die vier sein Trumpf. Bei Farb und Grand zähln die nia zur aufdruckten Farb.'),
+    nullGame:'Null · '+t('Kein Trumpf, kein Stich erlaubt.','No trumps. Take no tricks.','Koa Trumpf, koa Stich.','Ka Trumpf, ka Stich.','Koan Trumpf, koan Stich.')+' '+nullOrder+'.',
+    eyes:eyesList+' '+t('Bei Farbe und Grand zählt der Skat für den Alleinspieler. Er braucht 61 Augen, der Gegenpartei reichen 60. Höchstens 30 Augen bedeuten Schneider, kein Stich Schwarz. Auch ein Stich ohne Augen zählt.','In suit games and Grand the skat belongs to the declarer, who needs 61 card points. Defenders need 60. At most 30 means Schneider, no tricks means Schwarz. Even a zero-point trick counts.','Bei Farb und Grand zählt da Skat für den, der allan spüt. Der braucht 61 Augn, den andern reichn 60. Bis 30 Augn bist Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt a.','Bei Farb und Grand zählt da Skat für den, der allan spüt. Der braucht 61 Augn, den andern reichen 60. Bis 30 Augn bist Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt a.','Bei Farb und Grand zählt dr Skat für den, der alloan spielt. Der braucht 61 Augn, den andern langen 60. Bis 30 Augn bisch Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt a.'),
+    formula:values+'. '+t('Grundwert × (Spitzen + Stufen). Spiel, Hand, Schneider und Schwarz zählen je eine Stufe. Nur bei Hand darfst du Schneider oder Schwarz ansagen. Jede Ansage erhöht den Faktor um eins. Schwarz angesagt schließt Schneider angesagt ein. Ouvert verlangt alle Stiche und zählt noch eine Stufe mehr.','Base value × (matadors + levels). Game, Hand, Schneider and Schwarz add one level each. Only Hand allows announcements. Each adds one, and announcing Schwarz includes announcing Schneider. Ouvert requires every trick and adds one more level.','Grundwert × (Spitzn + Stufn). '+play+', Hand, Schneider und Schwarz zähln je a Stufn. Nur bei Hand darfst Schneider oder Schwarz ansagn. Jede Ansag zählt extra. Sagst Schwarz an, is Schneider mit angsagt. Für Ouvert brauchst alle Stich und kriegst no a Stufn dazu.'),
+    loss:'Null 23 · Null Hand 35 · Null Ouvert 46 · Null Ouvert Hand 59. '+t('Verlorene Spiele zählen doppelt negativ. Bei Überreizen in Farbe oder Grand nimm mindestens das kleinste Vielfache des Grundwerts, das dein Gebot erreicht.','Losses score double negative. For an overbid in a suit game or Grand, use at least the smallest multiple of the base value that covers the bid.','Verlierst, zählt’s doppelt minus. Bei Farb oder Grand z’hoch greizt? Nimm mindestens des kleinste Vielfache vom Grundwert, des fürs Gebot reicht.')
+  }
+}
+
 function persist(){
   try { localStorage.setItem(key,JSON.stringify(state)) }
-  catch { $('status').textContent='Speichern nicht möglich. Die Liste bleibt nur bis zum Schließen der Seite erhalten.' }
+  catch { $('status').textContent=words.storage }
 }
 function options(id,labels){
   $(id).replaceChildren(...labels.map((label,i)=>new Option(label,i)))
@@ -153,15 +265,15 @@ for(const bid of [...bids].sort((a,b)=>a-b)) $('bid').add(new Option(bid,bid))
 function setup(){
   const base=+$('game').value
   const old=+$('tops').value || 1
-  options('mode',base ? ['Mit Skataufnahme','Hand','Hand · Schneider angesagt','Hand · Schwarz angesagt','Hand · Ouvert'] : ['Mit Skataufnahme','Hand','Ouvert','Ouvert Hand'])
+  options('mode',base ? words.modes : words.nullModes)
   $('topsLabel').hidden=!base
   $("tip").hidden=!base
-  $('order').textContent='♣B → ♠B → ♥B → ♦B'+(base===24?'':' → Trumpf-Ass → 10 → K → D → 9 → 8 → 7')
+  $('order').textContent=words.order+(base && base!==24?' → '+words.games[+$('game').value-9]+' · '+words.trumpOrder:'')
   $('tops').replaceChildren()
   const max=base===24?4:11
   for(let i=1;i<=max;i++) $('tops').add(new Option(i,i))
   $('tops').value=Math.min(old,max)
-  options('result',base ? ['61–89 Augen','90+ · Gegner Schneider','Alle Stiche · Gegner Schwarz','31–60 Augen','0–30 · selbst Schneider','Kein Stich · selbst Schwarz'] : ['Kein Stich','Stich erhalten'])
+  options('result',base ? words.results : words.nullResults)
   calculate()
 }
 function calculate(){
@@ -174,14 +286,14 @@ function calculate(){
   const over=bid>value
   const won=!over && (base?r<3 && r>=target:r===0)
   const score=won?value:-2*(over && base?Math.ceil(bid/base)*base:value)
-  $('plan').textContent='Geplanter Spielwert · '+(base?base+' × '+factor+' = ':'')+plan+
-    (bid>plan?' · Gebot liegt darüber':'')+(base?' · Skat kann Spitzen ändern':'')
+  $('plan').textContent=words.plan+' · '+(base?base+' × '+factor+' = ':'')+plan+
+    (bid>plan?' · '+words.high:'')+(base?' · '+words.warning:'')
   $('save').disabled=!base && over
-  $('points').textContent=!base && over?'Null unter dem Gebot ist unzulässig. Wähle das abzurechnende Farb- oder Grandspiel und trage den Verlust ein.':
-    (over?'Überreizt':won?'Gewonnen':'Verloren')+' · '+(won?'+': '−2 × '+(-score/2)+' = ')+score+' Punkte'
+  $('points').textContent=!base && over?words.invalid:
+    (over?words.over:won?words.won:words.lost)+' · '+(won?'+': '−2 × '+(-score/2)+' = ')+score+' '+words.points
   return score
 }
-function nameAt(i){return state.names[i].trim() || 'Spieler '+(i+1)}
+function nameAt(i){return state.names[i].trim() || words.player+' '+(i+1)}
 function players(){
   const old=$('solo').selectedIndex
   options('solo',Array.from({length:state.count},(_,i)=>nameAt(i)))
@@ -199,7 +311,7 @@ function render(){
     input.maxLength=24
     input.oninput=()=>{state.names[i]=input.value; players(); historyList(); persist()}
     total.textContent=rows.reduce((sum,row)=>sum+(row.player===i?row.score:0),0)
-    label.append('Platz '+(i+1),input,total)
+    label.append(words.seat+' '+(i+1),input,total)
     $('scores').append(label)
   }
   players()
@@ -208,7 +320,9 @@ function render(){
 function historyList(){
   $('history').replaceChildren(...state.rounds.slice().reverse().map(row=>{
     const item=document.createElement('li')
-    item.textContent=nameAt(row.player)+' · '+row.info+' · '+(row.score>0?'+':'')+row.score
+    const info=row.info ?? [words.games[row.game],(row.game===5?words.nullModes:words.modes)[row.mode],
+      (row.game===5?words.nullResults:words.results)[row.result],words.bid+' '+row.bid].join(' · ')
+    item.textContent=nameAt(row.player)+' · '+info+' · '+(row.score>0?'+':'')+row.score
     return item
   }))
 }
@@ -219,12 +333,90 @@ $('entry').onsubmit=e=>{
   e.preventDefault()
   const score=calculate()
   if($('save').disabled)return
-  const info=['game','mode','result'].map(id=>$(id).selectedOptions[0].text).join(' · ')+' · gereizt '+$('bid').value
-  state.rounds.push({player:+$('solo').value,score,info})
+  state.rounds.push({player:+$('solo').value,score,game:$('game').selectedIndex,
+    mode:+$('mode').value,result:+$('result').value,bid:+$('bid').value})
   persist();render()
 }
 $('undo').onclick=()=>{state.rounds.pop();persist();render()}
-$('clear').onclick=()=>{if(confirm('Alle Spiele dieser Liste löschen? Die Namen bleiben erhalten.')){state.rounds=[];persist();render()}}
-setup()
-render()
+$('clear').onclick=()=>{if(confirm(words.confirm)){state.rounds=[];persist();render()}}
+let words
+const helpTopics={
+  deck:['suit','eyes'],game:['suit','grand','nullGame'],mode:['pickup','announcements','formula','loss'],
+  tops:['definition','order','tipExplain','withTwo','withoutTwo','tipExample'],
+  bid:['bidHelp','bidRules','loss'],plan:['planHelp','formula','loss'],
+  count:['deal','status'],solo:['soloHelp','pickup'],result:['eyes','announcements','nullGame'],
+  points:['scoreHelp','loss']
+}
+function openHelp(id,title){
+  const dialog=$('help')
+  $('helpTitle').textContent=title
+  const topics=id==='tops' && +$('game').value===0 ? ['nullGame','loss'] : helpTopics[id]
+  $('helpBody').replaceChildren(...topics.map(key=>{
+    const p=document.createElement(key==='order'?'strong':'p')
+    p.textContent=key==='order'?$('order').textContent:words[key]
+    return p
+  }))
+  dialog.showModal()
+  dialog.scrollTop=0
+}
+for(const id of Object.keys(helpTopics)){
+  const field=$(id)
+  const button=document.createElement('button')
+  button.type='button'
+  button.className='info'
+  button.id=id+'Info'
+  button.textContent='i'
+  button.setAttribute('aria-haspopup','dialog')
+  if(field.tagName==='SELECT'){
+    const label=field.parentElement
+    const box=document.createElement('div')
+    label.before(box)
+    box.append(label,button,field)
+    label.htmlFor=id
+    if(id==='tops'){label.removeAttribute('id');box.id='topsLabel'}
+  }else{
+    const box=document.createElement('div')
+    box.className='readout'
+    field.before(box)
+    box.append(field,button)
+  }
+  button.onclick=()=>openHelp(id,button.getAttribute('aria-label'))
+}
+$('help').addEventListener('click',e=>{
+  const r=$('help').getBoundingClientRect()
+  if(e.target===$('help') && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) $('help').close()
+})
+function localize(){
+  const ids=['mode','tops','result']
+  const values=ids.map(id=>$(id).value)
+  words=translations($('language').value,$('deck').value==='dd')
+  document.documentElement.lang=$('language').value==='en'?'en':'de-AT'
+  document.title='Skat · '+words.back.slice(2)
+  document.querySelectorAll('[data-msg]').forEach(el=>el.textContent=words[el.dataset.msg])
+  $('languageLabel').textContent=words.language
+  $('deckLabel').textContent=words.deck
+  for(const id of ['game','deck','count']){
+    Array.from($(id).options).forEach((opt,i)=>opt.textContent=words[id+'s'][i])
+  }
+  document.querySelectorAll('.pc').forEach((card,i)=>{
+    card.querySelector('b').textContent=words.jack
+    const art=$('suitArt').content.querySelectorAll('svg')
+    const symbol=$('deck').value==='dd'?art[[0,2,3][i]].cloneNode(true):document.createTextNode(words.symbols[i+1])
+    card.lastChild.replaceWith(symbol)
+  })
+  for(const id of Object.keys(helpTopics)){
+    const title=id==='count'?words.table:id==='points'?words.scoreTitle:words[id]
+    $(id+'Info').setAttribute('aria-label','Info · '+title)
+  }
+  $('closeHelp').setAttribute('aria-label',$('language').value==='en'?'Close':'Schließen')
+  setup()
+  ids.forEach((id,i)=>{if(values[i]) $(id).value=values[i]})
+  calculate()
+  render()
+}
+for(const id of ['language','deck']){
+  if(Array.from($(id).options).some(o=>o.value===state[id])) $(id).value=state[id]
+  $(id).onchange=()=>{state[id]=$(id).value;localize();persist()}
+}
+localize()
 </script></body></html>
