@@ -11,122 +11,142 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:light;
-  --bg:#f3ede3;--surface:#fffcf7;--surface-2:#f8f2e8;--ink:#231c17;--ink-2:#584e44;--muted:#857a6d;--line:#e4d9c7;--line-2:#d2c4ad;
-  --accent:#a8262f;--accent-soft:#f7e2de;--gold:#9a6b12;--gold-soft:#f6ebcf;
-  --paper:#fffdf6;--paper-line:#d6c8ae;--hero-1:#7a1a27;--hero-2:#2a0b10;
-  --shadow-sm:0 1px 2px rgba(45,28,12,.05),0 2px 10px rgba(45,28,12,.05);
-  --shadow:0 2px 6px rgba(45,28,12,.06),0 14px 34px rgba(45,28,12,.10);
-  --font-display:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
-  --font-ui:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#13100d;--surface:#1e1915;--surface-2:#26201b;--ink:#f3ece2;--ink-2:#cdc1b1;--muted:#9c9182;--line:#352d25;--line-2:#4a3f33;
-    --accent:#ec7a83;--accent-soft:#3a1d20;--gold:#e2b24f;--gold-soft:#382d15;
-    --paper:#f6efe1;--paper-line:#c9bba1;--hero-1:#5a1220;--hero-2:#18070b;
-    --shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow:0 2px 6px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#13100d;--surface:#1e1915;--surface-2:#26201b;--ink:#f3ece2;--ink-2:#cdc1b1;--muted:#9c9182;--line:#352d25;--line-2:#4a3f33;
-  --accent:#ec7a83;--accent-soft:#3a1d20;--gold:#e2b24f;--gold-soft:#382d15;
-  --paper:#f6efe1;--paper-line:#c9bba1;--hero-1:#5a1220;--hero-2:#18070b;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow:0 2px 6px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
-}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-ui);-webkit-font-smoothing:antialiased}
-.wrap{max-width:980px;margin:0 auto;padding:16px 16px 56px}
-.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:30px 28px 34px;color:#fbf1e6;
-  background:radial-gradient(130% 150% at 0% 0%,var(--hero-1) 0%,var(--hero-2) 75%);box-shadow:var(--shadow)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 18.6s-5.6-3.6-5.6-7.6c0-2.1 1.5-3.5 3.2-3.5 1 0 1.9.5 2.4 1.3.5-.8 1.4-1.3 2.4-1.3 1.7 0 3.2 1.4 3.2 3.5 0 4-5.6 7.6-5.6 7.6z'/%3E%3C/svg%3E")}
-.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:650;color:#f1cdbf}
-h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,9vw,80px);line-height:.95;margin:8px 0 12px;letter-spacing:-.025em}
-.hero p{margin:0;max-width:46ch;color:#efd8cc;font-size:17px}
-.fan{display:flex;align-items:flex-end;height:78px;padding-left:4px}
-.pc{--cw:52px;position:relative;display:inline-grid;place-items:center;flex:none;width:var(--cw);height:calc(var(--cw)*1.42);border-radius:8px;
-  background:var(--paper);border:1px solid var(--paper-line);box-shadow:0 3px 8px rgba(0,0,0,.16);color:#2b2119}
-.pc b{position:absolute;top:4px;left:6px;font:800 15px/1 var(--font-display)}
-.pc.red b{color:#a71d29}
-.pc svg{width:62%;margin-top:26%}
-.pc:not(:first-child){margin-left:-30px}
-.pc:nth-child(1){transform:rotate(-10deg) translateY(3px)}
-.pc:nth-child(3){transform:rotate(10deg) translateY(3px)}
-@media (max-width:680px){
-  .hero{padding:24px 20px 28px;border-radius:22px}
+:root{--ink:#152e29;--green:#124b3e;--line:#d6dcd5;--quiet:#50645e;--red:#b53736;--paper:#faf9f4}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+button,select,summary{cursor:pointer}
+button{font-weight:600;touch-action:manipulation}
+button:hover{border-color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #d59a38;outline-offset:2px}
+select,input{display:block;width:100%;margin-top:5px}
+a{color:inherit}
+header{background:#103c33;color:white}
+.inner,section{width:min(100% - 32px,740px);margin:auto}
+.bar,nav,.line,.readout,.summary,.dock,#scores label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar{padding:16px 0 8px}
+.bar a{text-decoration:none;display:flex;align-items:center;gap:10px}
+h1,h2,.value{font:600 34px/1.1 Fraunces,Georgia,serif;margin:0}
+h2{font-size:clamp(25px,5vw,33px);margin-bottom:20px}
+#prefs{background:#ffffff0b;border-color:#ffffff40;font-size:13px;min-height:38px;color:white}
+nav a{flex:1;text-align:center;padding:11px 0;text-decoration:none;color:#c1d6ce;font-weight:600;border-bottom:3px solid transparent;font-size:15px}
+nav a[aria-current]{color:white;border-color:#edc77e}
+section{padding:24px 0 40px}
+label,.label{font-weight:650;font-size:15px}
+select,input{font-weight:400}
+.info{border:1.5px solid #82978f;min-height:0;width:19px;height:19px;padding:0;border-radius:50%;color:var(--quiet);background:transparent;font:italic bold 14px Georgia;vertical-align:middle;margin-left:8px;position:relative}
+.info:after{content:'';position:absolute;inset:-9px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:9px 0 18px}
+.grid button{display:grid;place-items:center;gap:2px;font-size:14px;min-width:0;padding:8px 0}
+.symbol{font:700 29px/30px Georgia;height:30px}
+.symbol svg{height:100%;width:30px}
+.red{color:var(--red)}
+.grid button[aria-pressed=true],.hand button[aria-pressed=true]{background:#e2efe7;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+#topsLabel{margin:20px 0 12px;border-top:1px solid var(--line);padding-top:16px}
+.hand{display:grid;gap:6px;grid-template-columns:repeat(11,1fr);margin:14px 0}
+.hand button{position:relative;padding:6px 0;box-shadow:0 2px 2px #18352d12;font:bold 20px Georgia;display:grid;justify-items:center;min-height:67px}
+.hand button[aria-pressed=true]:after{content:'✓';position:absolute;right:-4px;top:-7px;font:700 12px/18px system-ui;color:white;background:var(--green);width:18px;border-radius:50%}
+.hand .symbol{font-size:24px;line-height:26px;height:25px}
+.hand button:nth-child(5){border-left:2px solid #bca97c}
+small,.hint,#status{color:var(--quiet);font-size:14px}
+.hint{margin:4px 0}
+.link{background:none;color:var(--green);font-size:14px;border:none;text-decoration:underline;text-underline-offset:3px;padding:0}
+.dock{background:#123f35;color:#fff;padding:16px 18px;position:sticky;bottom:8px;border-radius:16px;box-shadow:0 6px 20px #17383221;margin-top:18px;z-index:2}
+.dock .info{color:white;border-color:#cadaaf}
+.dock button:not(.info){background:#f8d894;color:#233c34;border:none}
+.dock output{display:block;font-size:14px}
+.value{font-size:32px;margin-right:10px}
+.dock small{color:#d7e8e2;display:block}
+#planInfo{position:absolute;left:100%;top:0}
+.dock .readout{position:relative}
+#entry,.summary,details{background:white;border:1px solid var(--line);padding:16px;border-radius:14px;margin:12px 0}
+.summary a{font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row>*{min-width:0}
+#entry .readout{padding:16px 0;font-weight:700}
+#save,#done{width:100%;background:var(--green);color:white}
+#scores{margin:12px 0}
+#scores label{font-size:13px;padding:4px 0}
+#scores input{width:54%;margin:0}
+#scores strong{width:20%;text-align:right;font-size:20px}
+#history{padding-left:24px}
+#history li{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#history b{float:right;margin-left:10px}
+summary{font-weight:bold}
+dialog{background:var(--paper);color:inherit;border:none;border-radius:18px;padding:22px;width:min(92vw,480px);max-height:85dvh}
+dialog::backdrop{background:#082c26a8}
+dialog form{float:right;margin-left:10px}
+dialog h2{font-size:24px}
+dialog select{margin-bottom:16px}
+@media(max-width:610px){
+.grid{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.grid button{display:flex;justify-content:center;gap:5px;padding:6px 0;font-size:13px}
+.grid .symbol{font-size:22px;height:26px;line-height:26px}
+.grid svg{width:23px}
+.hand{grid-template-columns:repeat(6,1fr)}
+.hand button{min-height:61px}
+.row{grid-template-columns:1fr}
+section{padding-top:18px}
+h2{margin-bottom:14px}
+.dock{padding:12px;bottom:5px}
+.dock button:not(.info){font-size:14px}
+#topsLabel{margin-top:14px;padding-top:12px}
+.bar{padding-top:10px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.wrap{max-width:800px}
-section{background:var(--surface);padding:clamp(14px,4vw,26px);border:1px solid var(--line);border-radius:20px;margin-top:16px;box-shadow:var(--shadow-sm)}
-h2{font:800 28px var(--font-display);margin:0 0 12px}
-a,summary,strong{color:var(--accent)}
-.hero a{color:inherit}
-.hero .fan{float:right;margin:16px}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label,small{font-size:14px;color:var(--ink-2)}
-button,select,input{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--ink);max-width:100%}
-select,input{display:block;width:100%;margin-top:4px}
-button,summary,select{cursor:pointer}
-summary{font-weight:bold;padding:10px 0}
-details+details{border-top:1px solid var(--line)}
-output{display:block;background:var(--gold-soft);color:var(--gold);padding:14px;border-radius:12px;margin:14px 0;font-weight:bold}
-#save{background:var(--accent);color:var(--bg);width:100%;font-weight:bold}
-#scores{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-#scores label{flex:1 1 125px;min-width:0}
-#scores strong{display:block;font:800 26px var(--font-display)}
-li{overflow-wrap:anywhere;padding:5px}
-[hidden]{display:none}
-@media(max-width:480px){.hero .fan{margin:0;transform:scale(.8)}.row{grid-template-columns:1fr}}
-.settings{margin-bottom:14px}
-.settings label{min-width:0;font-weight:600}
-.settings select{background:var(--surface)}
-@media(max-width:480px){.settings{grid-template-columns:1fr 1fr;gap:6px}.settings select{padding:9px 3px;font-size:15px}}
-.info{display:inline-grid;place-items:center;vertical-align:middle;border:0;border-radius:50%;width:30px;height:30px;background:var(--accent-soft);color:var(--accent);font:bold italic 19px Georgia;padding:0;margin-left:6px}
-.readout{position:relative}
-.readout output{padding-right:52px}
-.readout button{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
-dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;max-width:min(92vw,510px);max-height:85dvh;padding:22px;box-shadow:var(--shadow)}
-dialog::backdrop{background:#160b0bb3}
-dialog form{float:right;margin-left:12px}
-dialog h2{font-size:23px}
-.settings{align-items:end}
-.settings .info{width:26px;height:26px}
-.row>div{min-width:0}
-@media(max-width:390px){.settings{grid-template-columns:1fr}}
+@media(max-width:610px){
+.hand{grid-template-columns:repeat(7,1fr);gap:5px}
+.hand button:nth-child(5){grid-column:1;border-left-width:1px}
+.hand button{font-size:17px}
+}
+#planInfo{position:relative;left:auto;margin:0}
+.dock .readout{flex:1;justify-content:start}
+#count{margin-bottom:14px}
+#totals{display:flex;gap:6px}
+#totals div{min-width:0;flex:1;background:#e5eee7;font-size:14px;overflow-wrap:anywhere;border-radius:12px;padding:10px 4px;text-align:center}
+#totals strong{display:block;font:600 25px Georgia}
+#start{display:block;text-decoration:none;background:var(--green);color:white;text-align:center;padding:12px;border-radius:12px}
+#block details{padding:10px 14px}
+#block details[open] summary,#entry>div:first-child{margin-bottom:14px}
+#entry .readout{color:var(--green)}
+#cards button.red{color:var(--red)}
+#block h2{margin-bottom:14px}
+#entry{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.summary{margin-bottom:0;border-radius:14px 14px 0 0;border-bottom:0;background:#f0efe6;font-size:14px;padding:12px 16px}
+#calc .dock{margin-top:10px}
+#calc .dock .readout{min-width:0}
+#run{color:var(--green)}
+@media(max-width:370px){.dock .value{font-size:26px;margin-right:5px}.dock .info{flex:none}.dock{gap:4px}}
 </style></head>
-<body><main class="wrap">
-<div class="row settings">
+<body>
+<header><div class="inner">
+<div class="bar"><a href="index.html" id="home">← <h1>Skat</h1></a><button id="prefs" aria-haspopup="dialog"></button></div>
+<nav><a href="#calc" data-msg="calcLink"></a><a href="#block" data-msg="blockLink"></a><a href="#rules" data-msg="rulesLink"></a></nav>
+</div></header>
+<dialog id="settings"><h2 data-msg="settings"></h2><div class="settings">
 <label><span id="languageLabel">Sprache</span><select id="language"><option value="de">Deutsch</option><option value="en">English</option><option value="mv">Mostviertlerisch</option><option value="wi">Wienerisch</option><option value="ti">Tirolerisch</option></select></label>
 <label><span id="deckLabel">Kartenblatt</span><select id="deck"><option value="fr">Französisch</option><option value="dd">Doppeldeutsch</option></select></label>
 </div>
-<header class="hero"><div class="fan" aria-hidden="true"><span class="pc" style="font-size:32px;padding-top:10px;color:#a71d29"><b>B</b>♥</span><span class="pc" style="font-size:32px;padding-top:10px;color:#25201b"><b>B</b>♠</span><span class="pc" style="font-size:32px;padding-top:10px;color:#25201b"><b>B</b>♣</span></div>
-<a class="eyebrow" href="index.html"><span data-msg="back"></span></a>
-<h1>Skat</h1><p><span data-msg="intro"></span></p>
-<p style="margin-top:16px"><a href="#calc"><span data-msg="calcLink"></span></a> · <a href="#block"><span data-msg="blockLink"></span></a> · <a href="#rules"><span data-msg="rulesLink"></span></a></p></header>
+<button id="done" data-msg="done"></button></dialog>
+<main>
 <section id="calc">
 <h2><span data-msg="calcTitle"></span></h2>
-<div class="row">
-<label><span data-msg="game"></span><select id="game"><option value="9">♦ Karo</option><option value="10">♥ Herz</option><option value="11">♠ Pik</option><option value="12">♣ Kreuz</option><option value="24">Grand</option><option value="0">Null</option></select></label>
+<div>
+<label><span data-msg="game"></span><select hidden id="game"><option value="9">♦ Karo</option><option value="10">♥ Herz</option><option value="11">♠ Pik</option><option value="12">♣ Kreuz</option><option value="24">Grand</option><option value="0">Null</option></select></label>
 <label><span data-msg="mode"></span><select id="mode"></select></label>
-<label id="topsLabel"><span data-msg="tops"></span><select id="tops"></select></label>
-<label><span data-msg="bid"></span><select id="bid"></select></label>
+<label id="topsLabel"><span data-msg="tops"></span><select hidden id="tops"></select></label>
 </div>
-<output id="plan"></output>
-<details id="tip"><summary data-msg="tipTitle"></summary>
-<p data-msg="tipStart"></p>
-<b id="order"></b>
-<p data-msg="tipExplain"></p>
-<p data-msg="tipExample"></p></details>
+<div class="dock"><output id="plan" aria-live="polite"></output><button id="next" data-msg="next"></button></div>
+<p class="hint" id="warning"></p>
+<details id="tip"><summary data-msg="tipTitle"></summary><p data-msg="definition"></p><b id="order"></b><p data-msg="withTwo"></p><p data-msg="withoutTwo"></p><p data-msg="tipExample"></p></details>
 </section>
-<section id="block"><h2><span data-msg="blockTitle"></span></h2>
-<label><span data-msg="table"></span><select id="count"><option value="3">3 Spieler</option><option value="4">4 Spieler · Geber setzt aus</option></select></label>
-<div id="scores"></div>
+<section id="block" hidden><h2><span data-msg="blockTitle"></span></h2>
+<div id="totals"></div><details><summary data-msg="people"></summary><label><span data-msg="table"></span><select id="count"><option value="3">3 Spieler</option><option value="4">4 Spieler · Geber setzt aus</option></select></label>
+<div id="scores"></div></details><a id="start" href="#calc" data-msg="newGame"></a>
+<div class="summary"><strong id="contract"></strong><a href="#calc" data-msg="edit"></a></div>
 <form id="entry">
+<label><span data-msg="bid"></span><select id="bid"></select></label>
 <div class="row">
 <label><span data-msg="solo"></span><select id="solo"></select></label>
 <label><span data-msg="result"></span><select id="result"></select></label>
@@ -138,7 +158,7 @@ dialog h2{font-size:23px}
 <ol id="history" reversed></ol>
 <button id="undo"><span data-msg="undo"></span></button> <button id="clear"><span data-msg="clear"></span></button>
 </section>
-<section id="rules"><h2><span data-msg="rulesTitle"></span></h2>
+<section id="rules" hidden><h2><span data-msg="rulesTitle"></span></h2>
 <details open><summary data-msg="dealTitle"></summary>
 <p data-msg="deal"></p>
 <p data-msg="bidRules"></p>
@@ -201,15 +221,24 @@ function translations(lang,dd){
     planHelp:t('Dieser Wert gilt für deine Auswahl vor dem Spiel. Schneider und Schwarz können ihn erhöhen. Der Skat kann die Spitzen auch verringern.','This estimate uses your selections before play. Schneider or Schwarz can raise it. The skat can also reduce the number of matadors.','Des is da Wert vorm Spiel. Schneider und Schwarz machen ihn höher. Im Skat können aber Spitzn liegen, die ihn kleiner machen.'),
     soloHelp:t('Wer das Reizen gewinnt, spielt allein gegen die beiden anderen. Wähle diesen Namen. Nur dieser Person werden Punkte gutgeschrieben oder abgezogen.','Choose the winner of the bidding. They play alone against both defenders and are the only player whose score changes.','Wer beim Reizn übrig bleibt, spielt gegen die andern zwoa. Wähl den Namen aus. Nur dort ändern sich die Punkt.'),
     scoreHelp:t('Prüfe vor dem Eintragen die Spitzen einschließlich Skat. Wer eine Ansage verfehlt oder überreizt, verliert auch mit 61 Augen.','Before recording, count matadors including the skat. Missing an announcement or overbidding loses even with 61 card points.','Zähl vorm Eintragn die Spitzn samt Skat. Verfehlst die Ansag oder reizt z’hoch, verlierst a mit 61 Augn.'),
+    bidValue:t('Reizwert','Bid value','Reizwert'),people:t('Namen und Spielerzahl','Names and players','Namen und Leit'),
+    newGame:t('Spiel auswählen →','Choose game →','Spü aussuachn →','Spü aussuchen →','Spiel aussuachn →'),
+    names,settings:t('Einstellungen','Settings','Einstellungen'),done:t('Fertig','Done','Passt'),
+    next:t('Abrechnen →','Score →','Abrechnen →'),edit:t('Ändern','Edit','Ändern'),
+    none:t('Keine Trümpfe','No trumps','Kane Trümpf','Kane Trümpf','Koane Trümpf'),reset:t('Zurücksetzen','Reset','Zrucksetzn'),
+    pick:t('Tippe deine Trümpfe an. Wir zählen die Spitzen.','Tap your trumps to count matadors.','Tipp deine Trümpf an. Mir zähln die Spitzn.','Tipp deine Trümpf an. Wir zähln die Spitzn.','Tipp deine Trümpf an. Mir zähln die Spitzn.'),
+    with:t('Mit','With','Mit'),without:t('Ohne','Without','Ohne'),
+    hand:t('Deine Trümpfe','Your trumps','Deine Trümpf'),
+    missing:t('Wähle zuerst deine Trümpfe.','Choose your trumps first.','Such erst deine Trümpf aus.'),
     games,symbols,jack,order,trumpOrder,bid,save:t('Spiel eintragen','Record game','Spü einitrogn','Spü eintragen','Spiel eintragn'),
     language:t('Sprache','Language','Sproch','Sprach','Sproch'),deck:t('Kartenblatt','Deck',card),
     decks:[t('Französisch','French suits'),t('Doppeldeutsch','German suits','Doppeldeitsch')],
     back:t('← Kartentisch','← Card table','← Kortntisch','← Koatntisch','← Kartntisch'),
     intro:'32 '+card+' · '+t('3 aktive Spieler','3 active players','3 spün','3 spün','3 spieln')+' · 120 '+eye,
-    calcLink:t('Reizwert','Bid value'),blockLink:pad,rulesLink:rules,
+    calcLink:t('Reizen','Bid','Reizn'),blockLink:t('Spielblock','Scorepad','Block'),rulesLink:rules,
     calcTitle:t('Wie weit kann ich reizen?','How high can I bid?','Wia weit kau i reizn?','Wie hoch kann i reizn?','Wia weit kann i reizn?'),
     game:play,mode:t('Spielweise','Contract','Wia spüst?','Wie spüst?','Wia spielsch?'),
-    tops:t('Spitzen (mit oder ohne)','Matadors (with or without)','Spitzn (mit oda ohne)','Spitzn (mit oder ohne)','Spitzn (mit oder ohne)'),
+    tops:t('Spitzen','Matadors','Spitzn'),
     modes:[pickup,'Hand','Hand · Schneider '+announced,'Hand · Schwarz '+announced,'Hand · Ouvert'],
     nullModes:[pickup,'Hand','Ouvert','Ouvert Hand'],
     results:['61–89 '+eye,'90+ · '+t('Gegner Schneider','Defenders Schneider','De andern Schneider'),all+' · '+t('Gegner Schwarz','Defenders Schwarz','De andern Schwarz'),'31–60 '+eye,'0–30 · '+t('selbst Schneider','Declarer Schneider','söwa Schneider','selber Schneider','selber Schneider'),noTrick+' · '+t('selbst Schwarz','Declarer Schwarz','söwa Schwarz','selber Schwarz','selber Schwarz')],
@@ -274,7 +303,6 @@ function setup(){
   for(let i=1;i<=max;i++) $('tops').add(new Option(i,i))
   $('tops').value=Math.min(old,max)
   options('result',base ? words.results : words.nullResults)
-  calculate()
 }
 function calculate(){
   const base=+$('game').value, mode=+$('mode').value, bid=+$('bid').value
@@ -286,15 +314,34 @@ function calculate(){
   const over=bid>value
   const won=!over && (base?r<3 && r>=target:r===0)
   const score=won?value:-2*(over && base?Math.ceil(bid/base)*base:value)
-  $('plan').textContent=words.plan+' · '+(base?base+' × '+factor+' = ':'')+plan+
-    (bid>plan?' · '+words.high:'')+(base?' · '+words.warning:'')
-  $('save').disabled=!base && over
+  const ready=!base||chosen
+  const number=document.createElement('span')
+  number.className='value'
+  number.textContent=ready?plan:'–'
+  const detail=document.createElement('small')
+  detail.textContent=ready && base?base+' × ('+tops+' + '+(factor-tops)+')':''
+  $('plan').replaceChildren(number,words.bidValue,detail)
+  $('warning').textContent=base?(ready?words.warning:''):words.nullGame
+  $('next').disabled=!ready
+  $('start').hidden=ready
+  $('entry').hidden=!ready
+  document.querySelector('.summary').hidden=!ready
+  $('contract').textContent=[words.games[$('game').selectedIndex],$('mode').selectedOptions[0].text,base?$('run').textContent:''].filter(Boolean).join(' · ')
+  $('save').disabled=!ready||(!base && over)
+  if(!ready){$('points').textContent=words.missing;return 0}
   $('points').textContent=!base && over?words.invalid:
     (over?words.over:won?words.won:words.lost)+' · '+(won?'+': '−2 × '+(-score/2)+' = ')+score+' '+words.points
   return score
 }
 function nameAt(i){return state.names[i].trim() || words.player+' '+(i+1)}
 function players(){
+  $('totals').replaceChildren()
+  for(let i=0;i<state.count;i++){
+    const player=document.createElement('div'), total=document.createElement('strong')
+    total.textContent=state.rounds.reduce((sum,row)=>sum+(row.player===i?row.score:0),0)
+    player.append(nameAt(i),total)
+    $('totals').append(player)
+  }
   const old=$('solo').selectedIndex
   options('solo',Array.from({length:state.count},(_,i)=>nameAt(i)))
   $('solo').selectedIndex=Math.max(0,Math.min(old,state.count-1))
@@ -322,12 +369,15 @@ function historyList(){
     const item=document.createElement('li')
     const info=row.info ?? [words.games[row.game],(row.game===5?words.nullModes:words.modes)[row.mode],
       (row.game===5?words.nullResults:words.results)[row.result],words.bid+' '+row.bid].join(' · ')
-    item.textContent=nameAt(row.player)+' · '+info+' · '+(row.score>0?'+':'')+row.score
+    const points=document.createElement('b'), detail=document.createElement('small')
+    points.textContent=(row.score>0?'+':'')+row.score
+    detail.textContent=info
+    item.append(points,nameAt(row.player),document.createElement('br'),detail)
     return item
   }))
 }
 $('count').onchange=()=>{state.count=+$('count').value;render();persist()}
-$('game').onchange=setup
+$('game').onchange=()=>{setup();drawCards()}
 for(const id of ['mode','tops','bid','result']) $(id).onchange=calculate
 $('entry').onsubmit=e=>{
   e.preventDefault()
@@ -336,6 +386,11 @@ $('entry').onsubmit=e=>{
   state.rounds.push({player:+$('solo').value,score,game:$('game').selectedIndex,
     mode:+$('mode').value,result:+$('result').value,bid:+$('bid').value})
   persist();render()
+  held.clear();chosen=false
+  $('game').selectedIndex=0
+  $('bid').selectedIndex=0
+  setup();drawCards()
+  window.scrollTo(0,0)
 }
 $('undo').onclick=()=>{state.rounds.pop();persist();render()}
 $('clear').onclick=()=>{if(confirm(words.confirm)){state.rounds=[];persist();render()}}
@@ -349,7 +404,7 @@ const helpTopics={
 }
 function openHelp(id,title){
   const dialog=$('help')
-  $('helpTitle').textContent=title
+  $('helpTitle').textContent=title.replace('Info · ','')
   const topics=id==='tops' && +$('game').value===0 ? ['nullGame','loss'] : helpTopics[id]
   $('helpBody').replaceChildren(...topics.map(key=>{
     const p=document.createElement(key==='order'?'strong':'p')
@@ -386,6 +441,84 @@ $('help').addEventListener('click',e=>{
   const r=$('help').getBoundingClientRect()
   if(e.target===$('help') && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) $('help').close()
 })
+$('game').insertAdjacentHTML('afterend','<div class="grid" id="games"></div>')
+$('tops').insertAdjacentHTML('afterend','<p class="hint" data-msg="pick"></p><div id="cards" class="hand"></div><div class="line"><strong id="run"></strong><button class="link" id="none"></button></div>')
+const held=new Set()
+let chosen=false
+function suitIcon(i){
+  const icon=document.createElement('span')
+  icon.className='symbol'
+  icon.setAttribute('aria-hidden','true')
+  if(i>=4) icon.textContent=i===4?'G':'Ø'
+  else if($('deck').value==='dd') icon.append($('suitArt').content.querySelectorAll('svg')[[1,0,2,3][i]].cloneNode(true))
+  else{
+    icon.textContent=words.symbols[i]
+    if(i<2)icon.classList.add('red')
+  }
+  return icon
+}
+function drawCards(){
+  const game=$('game').selectedIndex
+  $('games').replaceChildren()
+  words.names.concat('Grand','Null').forEach((name,i)=>{
+    const b=document.createElement('button')
+    b.append(suitIcon(i),name)
+    b.setAttribute('aria-pressed',i===game)
+    b.onclick=()=>{
+      if(i===game)return
+      const mode=$('mode').value
+      for(const n of held) if(n>=4) held.delete(n)
+      if(!held.size)chosen=false
+      $('game').selectedIndex=i
+      setup()
+      if(game!==5 && i!==5)$('mode').value=mode
+      drawCards()
+    }
+    $('games').append(b)
+  })
+  $('cards').replaceChildren()
+  const ranks=Array(4).fill(words.jack)
+  if(game<4)ranks.push(...words.trumpOrder.split(' '))
+  ranks.forEach((rank,i)=>{
+    const b=document.createElement('button'), suit=i<4?3-i:game
+    if(suit<2 && $('deck').value==='fr')b.classList.add('red')
+    b.append(rank,suitIcon(suit))
+    b.setAttribute('aria-label',words.names[suit]+' '+rank)
+    b.onclick=()=>{
+      chosen=true
+      if(held.has(i)) held.delete(i)
+      else held.add(i)
+      updateCards()
+    }
+    $('cards').append(b)
+  })
+  updateCards()
+}
+function updateCards(){
+  const cards=[...$('cards').children]
+  cards.forEach((card,i)=>card.setAttribute('aria-pressed',held.has(i)))
+  let n=1
+  while(n<cards.length && held.has(n)===held.has(0))n++
+  $('tops').value=n
+  $('run').textContent=chosen?(held.has(0)?words.with:words.without)+' '+n:''
+  $('none').textContent=held.size||!chosen?words.none:words.reset
+  calculate()
+}
+$('none').onclick=()=>{chosen=!!held.size||!chosen;held.clear();updateCards()}
+function page(){
+  const active=['calc','rules','block'].find(id=>location.hash==='#'+id)||'calc'
+  for(const id of ['calc','rules','block']){
+    $(id).hidden=id!==active
+    const a=document.querySelector('nav a[href="#'+id+'"]')
+    if(id===active)a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  }
+  window.scrollTo(0,0)
+}
+window.onhashchange=page
+$('prefs').onclick=()=>$('settings').showModal()
+$('done').onclick=()=>$('settings').close()
+
 function localize(){
   const ids=['mode','tops','result']
   const values=ids.map(id=>$(id).value)
@@ -393,17 +526,14 @@ function localize(){
   document.documentElement.lang=$('language').value==='en'?'en':'de-AT'
   document.title='Skat · '+words.back.slice(2)
   document.querySelectorAll('[data-msg]').forEach(el=>el.textContent=words[el.dataset.msg])
+  document.querySelector('[data-msg=tops]').textContent=words.hand
   $('languageLabel').textContent=words.language
   $('deckLabel').textContent=words.deck
   for(const id of ['game','deck','count']){
     Array.from($(id).options).forEach((opt,i)=>opt.textContent=words[id+'s'][i])
   }
-  document.querySelectorAll('.pc').forEach((card,i)=>{
-    card.querySelector('b').textContent=words.jack
-    const art=$('suitArt').content.querySelectorAll('svg')
-    const symbol=$('deck').value==='dd'?art[[0,2,3][i]].cloneNode(true):document.createTextNode(words.symbols[i+1])
-    card.lastChild.replaceWith(symbol)
-  })
+  $('prefs').textContent=$('language').selectedOptions[0].text+' · '+$('deck').selectedOptions[0].text+' ⚙'
+  $('home').setAttribute('aria-label',words.back)
   for(const id of Object.keys(helpTopics)){
     const title=id==='count'?words.table:id==='points'?words.scoreTitle:words[id]
     $(id+'Info').setAttribute('aria-label','Info · '+title)
@@ -411,12 +541,14 @@ function localize(){
   $('closeHelp').setAttribute('aria-label',$('language').value==='en'?'Close':'Schließen')
   setup()
   ids.forEach((id,i)=>{if(values[i]) $(id).value=values[i]})
-  calculate()
+  drawCards()
   render()
 }
 for(const id of ['language','deck']){
   if(Array.from($(id).options).some(o=>o.value===state[id])) $(id).value=state[id]
   $(id).onchange=()=>{state[id]=$(id).value;localize();persist()}
 }
+$('next').onclick=()=>{location.hash='block'}
 localize()
+page()
 </script></body></html>
