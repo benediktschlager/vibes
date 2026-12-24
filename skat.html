@@ -124,13 +124,27 @@ h2{margin-bottom:14px}
 #calc .dock .readout{min-width:0}
 #run{color:var(--green)}
 @media(max-width:370px){.dock .value{font-size:26px;margin-right:5px}.dock .info{flex:none}.dock{gap:4px}}
+#language button{padding-inline:3px}
+#language button[lang="de"],#language button[lang="en"]{font-size:21px;line-height:1;min-width:36px}
+@media(max-width:620px){
+  #language{display:grid;grid-template-columns:repeat(20,1fr)}
+  #language button{grid-column:span 5;min-width:0;font-size:13px}
+  #language button:nth-child(-n+2){grid-column:span 3}
+  #language button:nth-child(3){grid-column:span 6}
+  #language button:nth-child(4),#language button:nth-child(5){grid-column:span 4}
+}
 </style></head>
 <body>
 <header><div class="inner">
 <div class="bar"><a href="index.html" id="home">← <h1>Skat</h1></a><div class="choices" id="deck" role="group"><button value="fr"></button><button value="dd"></button></div></div>
 <div class="choices" id="language" role="group">
-<button value="de" aria-label="Deutsch">DE</button><button value="en" aria-label="English">EN</button>
+<button value="de" lang="de" title="Deutsch" aria-label="Deutsch">🇩🇪</button>
+<button value="en" lang="en" title="English" aria-label="English">🇬🇧</button>
 <button value="mv">Mostviertel</button><button value="wi">Wien</button><button value="ti">Tirol</button>
+<button value="nds" lang="nds" title="Plattdeutsch">Platt</button>
+<button value="sn" title="Sächsisch">Sachsen</button>
+<button value="be" title="Berlinerisch">Berlin</button>
+<button value="by" title="Bairisch">Bayern</button>
 </div>
 <nav><a href="#calc" data-msg="calcLink"></a><a href="#block" data-msg="blockLink"></a><a href="#rules" data-msg="rulesLink"></a></nav>
 </div></header>
@@ -192,95 +206,187 @@ let state = {names:['Anna','Ben','Clara','David'], count:3, rounds:[]}
 try { state = JSON.parse(localStorage.getItem(key)) || state } catch {}
 function translations(lang,dd){
   const en=lang==='en'
-  const t=(de,english,mv,wi=mv,ti=mv)=>({de,en:english,mv,wi,ti}[lang]??de)
+  const t=(de,english,mv,wi=mv,ti=mv,nds=de,sn=de,be=de,by=de)=>({de,en:english,mv,wi,ti,nds,sn,be,by}[lang]??de)
   const symbols=['♦','♥','♠','♣']
-  const names=dd?(en?['Bells','Hearts','Leaves','Acorns']:['Schellen','Herz','Laub','Eichel']):
+  const names=lang==='nds'?(dd?['Schellen','Hart','Loof','Eekern']:['Karo','Hart','Pik','Krüüz']):dd?(en?['Bells','Hearts','Leaves','Acorns']:['Schellen','Herz','Laub','Eichel']):
     (en?['Diamonds','Hearts','Spades','Clubs']:['Karo','Herz','Pik','Kreuz'])
   const games=names.map((n,i)=>dd?n:symbols[i]+' '+n).concat('Grand','Null')
   const jack=dd?'U':en?'J':'B', queen=dd?'O':en?'Q':'D'
-  const lower=dd?'Unter':t('Bube','Jack','Bua','Bua','Bua')
+  const lower=dd?'Unter':t('Bube','Jack','Bua','Bua','Bua',"Buer","Bube","Bube","Bua")
   const upper=dd?'Ober':t('Dame','Queen')
   const ace=dd?t('Sau','Ace'):t('Ass','Ace')
   const order=names.map(n=>n+' '+jack).reverse().join(' → ')
   const trumpOrder='A 10 K '+queen+' 9 8 7'
   const nullOrder='A K '+queen+' '+jack+' 10 9 8 7'
   const values=names.map((n,i)=>n+' '+(9+i)).join(' · ')+' · Grand 24'
-  const eyesList=ace+' (A) 11 · '+t('Zehn','Ten','Zehna')+' 10 · '+t('König','King','Kini')+' 4 · '+upper+' ('+queen+') 3 · '+lower+' ('+jack+') 2 · '+t('Rest','Others','Rest','Rest','Rescht')+' 0.'
-  const card=t('Karten','cards','Kortn','Koatn','Kartn')
-  const eye=t('Augen','card points','Augn','Augn','Augn')
-  const play=t('Spiel','Game','Spü','Spü','Spiel')
-  const pad=t('Spielblock','Scorepad','Zum Aufschreibn','Zum Mitschreibn','Zum Aufschreibm')
-  const rules=t('Regeln','Rules','Regln','Regln','Regln')
-  const bid=t('Letztes Gebot','Final bid','Letzts Gebot','Letztes Gebot','Letschts Gebot')
-  const pickup=t('Mit Skataufnahme','Pick up the skat','Skat aufnehma','Skat nehmen','Skat aufnehmn')
-  const announced=t('angesagt','announced','augsogt','angsagt','ugsagt')
-  const noTrick=t('Kein Stich','No tricks','Koa Stich','Ka Stich','Koan Stich')
-  const all=t('Alle Stiche','All tricks','Olle Stich','Alle Stich','Olle Stich')
+  const eyesList=ace+' (A) 11 · '+t('Zehn','Ten','Zehna',undefined,undefined,"Teihn","Zehne","Zehn","Zehner")+' 10 · '+t('König','King','Kini',undefined,undefined,"König","Könich","Könich","Kini")+' 4 · '+upper+' ('+queen+') 3 · '+lower+' ('+jack+') 2 · '+t('Rest','Others','Rest','Rest','Rescht')+' 0.'
+  const card=t('Karten','cards','Kortn','Koatn','Kartn',"Koorten","Kardn","Karten","Kartn")
+  const eye=t('Augen','card points','Augn','Augn','Augn',"Ogen","Oogn","Oogen","Augn")
+  const play=t('Spiel','Game','Spü','Spü','Spiel',"Speel","Schbiel","Spiel","Spui")
+  const pad=t('Spielblock','Scorepad','Zum Aufschreibn','Zum Mitschreibn','Zum Aufschreibm',"Speelblock","Schbielblock","Spielblock","Spuiblock")
+  const rules=t('Regeln','Rules','Regln','Regln','Regln',"Regeln","Regeln","Regeln","Regln")
+  const bid=t('Letztes Gebot','Final bid','Letzts Gebot','Letztes Gebot','Letschts Gebot',"Lest Gebott","Letztes Gebot","Letztes Jebot","Letzts Gebot")
+  const pickup=t('Mit Skataufnahme','Pick up the skat','Skat aufnehma','Skat nehmen','Skat aufnehmn',"Skat opnehmen","Skat offnehm","Skat uffnehmen","Skat aufnehma")
+  const announced=t('angesagt','announced','augsogt','angsagt','ugsagt',"anseggt","angesacht","anjesagt","ogsagt")
+  const noTrick=t('Kein Stich','No tricks','Koa Stich','Ka Stich','Koan Stich',"Keen Steek","Keen Stich","Keen Stich","Koa Stich")
+  const all=t('Alle Stiche','All tricks','Olle Stich','Alle Stich','Olle Stich',"All Steken","Alle Stiche","Alle Stiche","Olle Stich")
   return {
-    scoreTitle:t('Augen und Spielwert','Card points and game value','Augn und Spüwert','Augn und Spüwert','Augn und Spielwert'),
-    definition:t('Spitzen sind die höchsten Trümpfe in einer lückenlosen Reihe. Du zählst ab dem ersten, nicht alle Trümpfe auf deiner Hand.','Matadors are consecutive top trumps. Start at the highest, not the total number of trumps you hold.','Spitzn san die höchstn Trümpf in ana Reih. Zähl von oben, ned alle auf da Hand.','Spitzn san die höchsten Trümpf in ana Reih. Zähl von oben, ned alle auf da Hand.','Spitzn sein die hechschtn Trümpf in oana Reih. Zähl von oben, nit olle auf dr Hand.'),
-    withTwo:t('Mit zwei','With two','Mit zwoa','Mit zwa','Mit zwoa')+' · '+names[3]+' '+lower+' ✓ · '+names[2]+' '+lower+' ✓ · '+names[1]+' '+lower+' ✗',
-    withoutTwo:t('Ohne zwei','Without two','Ohne zwoa','Ohne zwa','Ohne zwoa')+' · '+names[3]+' '+lower+' ✗ · '+names[2]+' '+lower+' ✗ · '+names[1]+' '+lower+' ✓',
-    announcements:t('Hand heißt, der Skat bleibt liegen. Schneider angesagt verlangt mindestens 90 Augen, Schwarz angesagt alle zehn Stiche. Bei Farbe und Grand ist Ouvert ein offenes Handspiel mit Pflicht zu allen Stichen. Bei Null Ouvert darfst du keinen Stich machen.','Hand leaves the skat untouched. Announced Schneider requires at least 90 card points, announced Schwarz all ten tricks. Suit or Grand Ouvert means playing Hand face up and winning every trick. Null Ouvert means taking none.','Bei Hand bleibt da Skat liegn. Sagst Schneider an, brauchst 90 Augn, bei Schwarz alle zehn Stich. Farb und Grand Ouvert spüst offen aus da Hand und musst alle Stich machen. Bei Null Ouvert darfst kan machen.'),
-    bidHelp:t('Trage das höchste gebotene oder gehaltene Gebot ein. Das ist der Mindestspielwert, keine Augenzahl. Beispiel: Bei 22 reicht ein Herzspiel für 20 nicht. Es kostet 2 × 30 = 60 Punkte.','Enter the highest bid made or held. It is the minimum game value, not card points. A Hearts game worth 20 after bidding 22 costs 2 × 30 = 60 points.','Nimm des höchste Gebot, des geboten oder ghalten worden is. Bei 22 reicht Herz um 20 nimmer. Des kost 2 × 30 = 60 Punkt.'),
-    planHelp:t('Dieser Wert gilt für deine Auswahl vor dem Spiel. Schneider und Schwarz können ihn erhöhen. Der Skat kann die Spitzen auch verringern.','This estimate uses your selections before play. Schneider or Schwarz can raise it. The skat can also reduce the number of matadors.','Des is da Wert vorm Spiel. Schneider und Schwarz machen ihn höher. Im Skat können aber Spitzn liegen, die ihn kleiner machen.'),
-    soloHelp:t('Wer das Reizen gewinnt, spielt allein gegen die beiden anderen. Wähle diesen Namen. Nur dieser Person werden Punkte gutgeschrieben oder abgezogen.','Choose the winner of the bidding. They play alone against both defenders and are the only player whose score changes.','Wer beim Reizn übrig bleibt, spielt gegen die andern zwoa. Wähl den Namen aus. Nur dort ändern sich die Punkt.'),
-    scoreHelp:t('Prüfe vor dem Eintragen die Spitzen einschließlich Skat. Wer eine Ansage verfehlt oder überreizt, verliert auch mit 61 Augen.','Before recording, count matadors including the skat. Missing an announcement or overbidding loses even with 61 card points.','Zähl vorm Eintragn die Spitzn samt Skat. Verfehlst die Ansag oder reizt z’hoch, verlierst a mit 61 Augn.'),
-    bidValue:t('Reizwert','Bid value','Reizwert'),people:t('Namen und Spielerzahl','Names and players','Namen und Leit'),
-    newGame:t('Spiel auswählen →','Choose game →','Spü aussuachn →','Spü aussuchen →','Spiel aussuachn →'),
+    scoreTitle:t('Augen und Spielwert','Card points and game value','Augn und Spüwert','Augn und Spüwert','Augn und Spielwert',"Ogen un Speelweert","Oogn un Schbielwert","Oogen und Spielwert","Augn und Spuiwert"),
+    definition:t('Spitzen sind die höchsten Trümpfe in einer lückenlosen Reihe. Du zählst ab dem ersten, nicht alle Trümpfe auf deiner Hand.','Matadors are consecutive top trumps. Start at the highest, not the total number of trumps you hold.','Spitzn san die höchstn Trümpf in ana Reih. Zähl von oben, ned alle auf da Hand.','Spitzn san die höchsten Trümpf in ana Reih. Zähl von oben, ned alle auf da Hand.','Spitzn sein die hechschtn Trümpf in oana Reih. Zähl von oben, nit olle auf dr Hand.',
+      "De Spitzen sünd de hööchsten Trümp in een Reeg ahn Lück. Fang baven an un tell nich all dien Trümp tosamen.",
+      "Die Schbitzen sin die höchsten Drümpfe in eener Reihe ohne Lügge. Fang oben an, zähl nich alle zusamm.",
+      "Die Spitzen sind die höchsten Trümpfe in eener Reihe ohne Lücke. Fang oben an, zähl nich einfach alle zusamm.",
+      "De Spitzn san de hechstn Trümpf in oana Reih. Fang obn o und zähl ned einfach olle zamm."),
+    withTwo:t('Mit zwei','With two','Mit zwoa','Mit zwa','Mit zwoa',"Mit twee","Mit zwee","Mit zwee","Mit zwoa")+' · '+names[3]+' '+lower+' ✓ · '+names[2]+' '+lower+' ✓ · '+names[1]+' '+lower+' ✗',
+    withoutTwo:t('Ohne zwei','Without two','Ohne zwoa','Ohne zwa','Ohne zwoa',"Ahn twee","Ohne zwee","Ohne zwee","Ohne zwoa")+' · '+names[3]+' '+lower+' ✗ · '+names[2]+' '+lower+' ✗ · '+names[1]+' '+lower+' ✓',
+    announcements:t('Hand heißt, der Skat bleibt liegen. Schneider angesagt verlangt mindestens 90 Augen, Schwarz angesagt alle zehn Stiche. Bei Farbe und Grand ist Ouvert ein offenes Handspiel mit Pflicht zu allen Stichen. Bei Null Ouvert darfst du keinen Stich machen.','Hand leaves the skat untouched. Announced Schneider requires at least 90 card points, announced Schwarz all ten tricks. Suit or Grand Ouvert means playing Hand face up and winning every trick. Null Ouvert means taking none.','Bei Hand bleibt da Skat liegn. Sagst Schneider an, brauchst 90 Augn, bei Schwarz alle zehn Stich. Farb und Grand Ouvert spüst offen aus da Hand und musst alle Stich machen. Bei Null Ouvert darfst kan machen.',undefined,undefined,
+      "Bi Hand blifft de Skat liggen. För Schneider anseggt bruukst du 90 Ogen, för Schwarz all teihn Steken. Bi Farv un Grand Ouvert speelst du Hand mit apen Koorten un muttst all Steken maken. Bi Null Ouvert dörvst du keen Steek maken.",
+      "Bei Hand bleibd der Skat liegn. Für Schneider angesacht brauchste 90 Oogn, für Schwarz alle zehn Stiche. Farbe un Grand Ouvert schbielste offen aus der Hand un musst alle Stiche machn. Bei Null Ouvert keen eenzjen.",
+      "Bei Hand bleibt der Skat liejen. Für Schneider anjesagt brauchste 90 Oogen, für Schwarz alle zehn Stiche. Farbe und Grand Ouvert spielste offen aus der Hand und musst alle Stiche machen. Bei Null Ouvert keen eenzijen.",
+      "Bei Hand bleibt da Skat liegn. Für Schneider ogsagt brauchst 90 Augn, für Schwarz olle zehn Stich. Farb und Grand Ouvert spuißt offen aus da Hand und brauchst olle Stich. Bei Null Ouvert derfst koan macha."),
+    bidHelp:t('Trage das höchste gebotene oder gehaltene Gebot ein. Das ist der Mindestspielwert, keine Augenzahl. Beispiel: Bei 22 reicht ein Herzspiel für 20 nicht. Es kostet 2 × 30 = 60 Punkte.','Enter the highest bid made or held. It is the minimum game value, not card points. A Hearts game worth 20 after bidding 22 costs 2 × 30 = 60 points.','Nimm des höchste Gebot, des geboten oder ghalten worden is. Bei 22 reicht Herz um 20 nimmer. Des kost 2 × 30 = 60 Punkt.',undefined,undefined,
+      "Draag dat hööchste Gebott in, dat du baden oder holen hest. Dat is de Mindestweert, nich de Ogen. Bi 22 köst Hart mit Weert 20 di 2 × 30 = 60 Pünkt.",
+      "Draach ein, was de höchstens geboten oder gehaltn hast. Das sin keene Oogn. Bei 22 kost dich Herz mit Wert 20 glatt 2 × 30 = 60 Punkte.",
+      "Trag ein, wat de höchstens jeboten oder jehalten hast. Dit sind keene Oogen. Bei 22 kostet dich’n Herzspiel mit Wert 20 gleich 2 × 30 = 60 Punkte.",
+      "Trag dei höchsts Gebot ei, aa wennst bloß ghaltn host. Des san koane Augn. Bei 22 kost di Herz mit Wert 20 glei 2 × 30 = 60 Punkt."),
+    planHelp:t('Dieser Wert gilt für deine Auswahl vor dem Spiel. Schneider und Schwarz können ihn erhöhen. Der Skat kann die Spitzen auch verringern.','This estimate uses your selections before play. Schneider or Schwarz can raise it. The skat can also reduce the number of matadors.','Des is da Wert vorm Spiel. Schneider und Schwarz machen ihn höher. Im Skat können aber Spitzn liegen, die ihn kleiner machen.',undefined,undefined,
+      "Dat is de Weert vör dat Speel. Schneider un Schwarz köönt em höger maken. Mit den Skat kannst du ok weniger Spitzen hebben.",
+      "So viel isses vorm Schbiel wert. Schneider un Schwarz könn’s erhöhen. Durch’n Skat kannste ooch weniger Schbitzen ham.",
+      "So viel is dit Spiel vorher wert. Schneider und Schwarz könn mehr bringen. Durch’n Skat kannste ooch wenjer Spitzen haben.",
+      "Des is da Wert vorm Spui. Schneider und Schwarz machan eam höher. Mitm Skat kannst aa weniger Spitzn ham."),
+    soloHelp:t('Wer das Reizen gewinnt, spielt allein gegen die beiden anderen. Wähle diesen Namen. Nur dieser Person werden Punkte gutgeschrieben oder abgezogen.','Choose the winner of the bidding. They play alone against both defenders and are the only player whose score changes.','Wer beim Reizn übrig bleibt, spielt gegen die andern zwoa. Wähl den Namen aus. Nur dort ändern sich die Punkt.',undefined,undefined,
+      "Wokeen dat Reizen winnt, speelt alleen gegen de annern twee. Söök den Naam ut. Bloots dor ännert sik de Stand.",
+      "Wer’s Reizen gewinnt, schbield alleene geegn die andern zwee. Such den Nam aus. Nur dort ändern sich de Punkte.",
+      "Wer dit Reizen jewinnt, spielt alleene jejen die andern beeden. Such den Namen aus. Nur da ändern sich die Punkte.",
+      "Wer beim Reizn übrig bleibt, spuit alloa gegn de andern zwoa. Suach den Nama aus. Bloß do ändern si de Punkt."),
+    scoreHelp:t('Prüfe vor dem Eintragen die Spitzen einschließlich Skat. Wer eine Ansage verfehlt oder überreizt, verliert auch mit 61 Augen.','Before recording, count matadors including the skat. Missing an announcement or overbidding loses even with 61 card points.','Zähl vorm Eintragn die Spitzn samt Skat. Verfehlst die Ansag oder reizt z’hoch, verlierst a mit 61 Augn.',undefined,undefined,
+      "Tell de Spitzen mit den Skat, ehr du dat Speel indreegst. Hest du di överreizt oder dien Ansaag verfehlt, verlierst du ok mit 61 Ogen.",
+      "Zähl vorm Eindraagn de Schbitzen mit’m Skat. Überreizt oder de Ansage verfehlt? Da verlierste ooch mit 61 Oogn.",
+      "Zähl vorm Eintragn die Spitzen mit’m Skat. Überreizt oder die Ansage verfehlt? Dann verlierste ooch mit 61 Oogen.",
+      "Zähl vorm Eitragn de Spitzn samt Skat. Host z’hoch greizt oder dei Ansag verfehlt, verlierst aa mit 61 Augn."),
+    bidValue:t('Reizwert','Bid value','Reizwert',undefined,undefined,"Reizweert","Reizwert","Reizwert","Reizwert"),people:t('Namen und Spielerzahl','Names and players','Namen und Leit',undefined,undefined,"Naams un Tall vun de Spelers","Nam un Schbielerzahl","Namen und Spielerzahl","Nama und Spuierzahl"),
+    newGame:t('Spiel auswählen →','Choose game →','Spü aussuachn →','Spü aussuchen →','Spiel aussuachn →',"Speel utsöken →","Schbiel aussuchn →","Spiel aussuchen →","Spui aussuacha →"),
     names,
-    next:t('Abrechnen →','Score →','Abrechnen →'),edit:t('Ändern','Edit','Ändern'),
-    none:t('Keine Trümpfe','No trumps','Kane Trümpf','Kane Trümpf','Koane Trümpf'),reset:t('Zurücksetzen','Reset','Zrucksetzn'),
-    pick:t('Tippe deine Trümpfe an. Wir zählen die Spitzen.','Tap your trumps to count matadors.','Tipp deine Trümpf an. Mir zähln die Spitzn.','Tipp deine Trümpf an. Wir zähln die Spitzn.','Tipp deine Trümpf an. Mir zähln die Spitzn.'),
-    with:t('Mit','With','Mit'),without:t('Ohne','Without','Ohne'),
-    hand:t('Deine Trümpfe','Your trumps','Deine Trümpf'),
-    missing:t('Wähle zuerst deine Trümpfe.','Choose your trumps first.','Such erst deine Trümpf aus.'),
-    games,symbols,jack,order,trumpOrder,bid,save:t('Spiel eintragen','Record game','Spü einitrogn','Spü eintragen','Spiel eintragn'),
-    language:t('Sprache','Language','Sproch','Sprach','Sproch'),deck:t('Kartenblatt','Deck',card),
-    decks:[t('Französisch','French suits'),t('Doppeldeutsch','German suits','Doppeldeitsch')],
-    back:t('← Kartentisch','← Card table','← Kortntisch','← Koatntisch','← Kartntisch'),
-    intro:'32 '+card+' · '+t('3 aktive Spieler','3 active players','3 spün','3 spün','3 spieln')+' · 120 '+eye,
-    calcLink:t('Reizen','Bid','Reizn'),blockLink:t('Spielblock','Scorepad','Block'),rulesLink:rules,
-    calcTitle:t('Wie weit kann ich reizen?','How high can I bid?','Wia weit kau i reizn?','Wie hoch kann i reizn?','Wia weit kann i reizn?'),
-    game:play,mode:t('Spielweise','Contract','Wia spüst?','Wie spüst?','Wia spielsch?'),
-    tops:t('Spitzen','Matadors','Spitzn'),
+    next:t('Abrechnen →','Score →','Abrechnen →',undefined,undefined,"Afreken →","Abrechn →","Abrechnen →","Abrechna →"),edit:t('Ändern','Edit','Ändern',undefined,undefined,"Ännern","Ändern","Ändern","Ändern"),
+    none:t('Keine Trümpfe','No trumps','Kane Trümpf','Kane Trümpf','Koane Trümpf',"Keen Trümp","Keene Drümpfe","Keene Trümpfe","Koane Trümpf"),reset:t('Zurücksetzen','Reset','Zrucksetzn',undefined,undefined,"Torüchsetten","Zurücksetzn","Zurücksetzen","Zrucksetzn"),
+    pick:t('Tippe deine Trümpfe an. Wir zählen die Spitzen.','Tap your trumps to count matadors.','Tipp deine Trümpf an. Mir zähln die Spitzn.','Tipp deine Trümpf an. Wir zähln die Spitzn.','Tipp deine Trümpf an. Mir zähln die Spitzn.',
+      "Tipp dien Trümp an. Wi tellt de Spitzen.",
+      "Dipp deine Drümpfe an. Mir zähln de Schbitzen.",
+      "Tipp deine Trümpfe an. Wir zähln die Spitzen.",
+      "Tipp deine Trümpf o. Mia zähln de Spitzn."),
+    with:t('Mit','With','Mit'),without:t('Ohne','Without','Ohne',undefined,undefined,"Ahn","Ohne","Ohne","Ohne"),
+    hand:t('Deine Trümpfe','Your trumps','Deine Trümpf',undefined,undefined,"Dien Trümp","Deine Drümpfe","Deine Trümpfe","Deine Trümpf"),
+    missing:t('Wähle zuerst deine Trümpfe.','Choose your trumps first.','Such erst deine Trümpf aus.',undefined,undefined,"Söök toeerst dien Trümp ut.","Such erscht deine Drümpfe aus.","Such erst deine Trümpfe aus.","Suach zerst deine Trümpf aus."),
+    games,symbols,jack,order,trumpOrder,bid,save:t('Spiel eintragen','Record game','Spü einitrogn','Spü eintragen','Spiel eintragn',"Speel indragen","Schbiel eindraagn","Spiel eintragn","Spui eitragn"),
+    language:t('Sprache','Language','Sproch','Sprach','Sproch',"Spraak","Schbrache","Sprache","Sprach"),deck:t('Kartenblatt','Deck',card,undefined,undefined,"Koortenblatt","Kardnblatt","Kartenblatt","Kartnblatt"),
+    decks:[t('Französisch','French suits',undefined,undefined,undefined,"Franzöösch","Französisch","Französisch","Französisch"),t('Doppeldeutsch','German suits','Doppeldeitsch',undefined,undefined,"Dubbeldüütsch","Doppeldeutsch","Doppeldeutsch","Doppeldeitsch")],
+    back:t('← Kartentisch','← Card table','← Kortntisch','← Koatntisch','← Kartntisch',"← Koortendisch","← Kardndisch","← Kartentisch","← Kartntisch"),
+    intro:'32 '+card+' · '+t('3 aktive Spieler','3 active players','3 spün','3 spün','3 spieln',"3 speelt mit","3 schbieln","3 spieln","3 spuin")+' · 120 '+eye,
+    calcLink:t('Reizen','Bid','Reizn',undefined,undefined,"Reizen","Reizn","Reizen","Reizn"),blockLink:t('Spielblock','Scorepad','Block',undefined,undefined,"Speelblock","Schbielblock","Spielblock","Spuiblock"),rulesLink:rules,
+    calcTitle:t('Wie weit kann ich reizen?','How high can I bid?','Wia weit kau i reizn?','Wie hoch kann i reizn?','Wia weit kann i reizn?',"Wo hooch kann ik reizen?","Wie hoch gannsch reizn?","Wie hoch kann ick reizen?","Wia hoch ko i reizn?"),
+    game:play,mode:t('Spielweise','Contract','Wia spüst?','Wie spüst?','Wia spielsch?',"Wo speelst du?","Wie schbielste?","Wie spielste?","Wia spuißt?"),
+    tops:t('Spitzen','Matadors','Spitzn',undefined,undefined,"Spitzen","Schbitzen","Spitzen","Spitzn"),
     modes:[pickup,'Hand','Hand · Schneider '+announced,'Hand · Schwarz '+announced,'Hand · Ouvert'],
     nullModes:[pickup,'Hand','Ouvert','Ouvert Hand'],
-    results:['61–89 '+eye,'90+ · '+t('Gegner Schneider','Defenders Schneider','De andern Schneider'),all+' · '+t('Gegner Schwarz','Defenders Schwarz','De andern Schwarz'),'31–60 '+eye,'0–30 · '+t('selbst Schneider','Declarer Schneider','söwa Schneider','selber Schneider','selber Schneider'),noTrick+' · '+t('selbst Schwarz','Declarer Schwarz','söwa Schwarz','selber Schwarz','selber Schwarz')],
-    nullResults:[noTrick,t('Stich erhalten','Took a trick','An Stich gmocht','An Stich gmacht','An Stich gmacht')],
-    plan:t('Geplanter Spielwert','Planned game value','So vü is des Spü wert','So vü is des Spü wert','So viel isch des Spiel wert'),
-    high:t('Gebot liegt darüber','Bid exceeds plan','Höher greizt','Höher greizt','Heacher greizt'),
-    warning:t('Skat kann Spitzen ändern','The skat may change the matadors','Da Skat kau de Spitzn ändern','Da Skat kann die Spitzn ändern','Dr Skat kann die Spitzn ändern'),
-    invalid:t('Das Gebot ist für Null zu hoch. Wähle das abzurechnende Farb- oder Grandspiel und trage den Verlust ein.','The bid is too high for Null. Select the applicable suit game or Grand and record the loss.','Für Null host z’hoch greizt. Schreib den Verlust als Farbspü oder Grand auf.','Für Null hast z’hoch greizt. Schreib den Verlust als Farbspü oder Grand auf.','Für Null hosch z’hoch greizt. Schreib den Verlust als Farbspiel oder Grand auf.'),
-    over:t('Überreizt','Overbid','Überreizt'),won:t('Gewonnen','Won','Gwunna','Gwonnen','Gwonnen'),lost:t('Verloren','Lost','Valuan','Valorn','Verlorn'),points:t('Punkte','points','Punkt'),
-    blockTitle:pad,table:t('Tisch','Table','Am Tisch','Am Tisch','Am Tisch'),
-    counts:[t('3 Spieler','3 players','Zu dritt','Zu dritt','Zu dritt'),t('4 Spieler · Geber setzt aus','4 players · dealer sits out','Zu viert · da Geber setzt aus','Zu viert · da Geber setzt aus','Zu viert · dr Geber setzt aus')],
-    solo:t('Alleinspieler','Declarer','Wer spüt allan?','Wer spüt allan?','Wer spielt alloan?'),
-    result:t('Ergebnis','Result','Wia is ausganga?','Wie is ausgangen?','Wia isch ausgangen?'),
-    player:t('Spieler','Player','Spieler'),seat:t('Platz','Seat','Platz'),
-    status:t('Einfache Wertung ohne Turnierboni. Die Liste bleibt in diesem Browser. Die Tischgröße ist ab dem ersten Eintrag fest.','Simple scoring without tournament bonuses. This browser saves the list. The first entry locks the player count.','Ohne Turnierbonus. Da Browser speichat de Listn. Abm erstn Spü bleibt’s gleich vü Leit.','Ohne Turnierbonus. Da Browser speichert die Listn. Nachm ersten Spü bleibt’s gleich vü Leut.','Ohne Turnierbonus. Dr Browser speichert die Liste. Abm erschten Spiel bleibts gleich viel Leit.'),
-    storage:t('Speichern fehlgeschlagen. Die Liste bleibt nur bis zum Schließen der Seite erhalten.','Storage unavailable. Closing the page will discard the list.'),
-    undo:t('Letztes Spiel zurücknehmen','Undo last game','Letzts Spü zruck','Letztes Spü zruck','Letschts Spiel zruck'),
-    clear:t('Neue Liste','New list','Neiche Listn','Neue Listn','Neie Liste'),
-    confirm:t('Alle Spiele löschen? Die Namen bleiben erhalten.','Clear all games? Names will be kept.','Olle Spü löschen? De Namen bleibn.','Alle Spü löschen? Die Namen bleibn.','Olle Spiele löschen? Die Namen bleibn.'),
-    rulesTitle:t('Regeln am Tisch','How to play','So spü ma','So spü ma','So spiel ma'),
+    results:['61–89 '+eye,'90+ · '+t('Gegner Schneider','Defenders Schneider','De andern Schneider',undefined,undefined,"De annern Schneider","Die andern Schneider","Die andern Schneider","De andern Schneider"),all+' · '+t('Gegner Schwarz','Defenders Schwarz','De andern Schwarz',undefined,undefined,"De annern Schwarz","Die andern Schwarz","Die andern Schwarz","De andern Schwarz"),'31–60 '+eye,'0–30 · '+t('selbst Schneider','Declarer Schneider','söwa Schneider','selber Schneider','selber Schneider',"sülvst Schneider","selber Schneider","selba Schneider","selba Schneider"),noTrick+' · '+t('selbst Schwarz','Declarer Schwarz','söwa Schwarz','selber Schwarz','selber Schwarz',"sülvst Schwarz","selber Schwarz","selba Schwarz","selba Schwarz")],
+    nullResults:[noTrick,t('Stich erhalten','Took a trick','An Stich gmocht','An Stich gmacht','An Stich gmacht',"Steek maakt","Een Stich gemacht","Een Stich jemacht","An Stich gmacht")],
+    plan:t('Geplanter Spielwert','Planned game value','So vü is des Spü wert','So vü is des Spü wert','So viel isch des Spiel wert',"Plaant Speelweert","Geplanter Schbielwert","Jeplanter Spielwert","Planter Spuiwert"),
+    high:t('Gebot liegt darüber','Bid exceeds plan','Höher greizt','Höher greizt','Heacher greizt',"Gebott is höger","Gebot is höher","Jebot is höher","Gebot is höher"),
+    warning:t('Skat kann Spitzen ändern','The skat may change the matadors','Da Skat kau de Spitzn ändern','Da Skat kann die Spitzn ändern','Dr Skat kann die Spitzn ändern',
+      "De Skat kann de Spitzen ännern.",
+      "Der Skat kann de Schbitzen ändern.",
+      "Der Skat kann die Spitzen ändern.",
+      "Da Skat ko de Spitzn ändern."),
+    invalid:t('Das Gebot ist für Null zu hoch. Wähle das abzurechnende Farb- oder Grandspiel und trage den Verlust ein.','The bid is too high for Null. Select the applicable suit game or Grand and record the loss.','Für Null host z’hoch greizt. Schreib den Verlust als Farbspü oder Grand auf.','Für Null hast z’hoch greizt. Schreib den Verlust als Farbspü oder Grand auf.','Für Null hosch z’hoch greizt. Schreib den Verlust als Farbspiel oder Grand auf.',
+      "Dat Gebott is för Null to hooch. Söök Farv oder Grand för de Afreken ut un draag den Verlust in.",
+      "Für Null haste zu hoch gereizt. Such Farbe oder Grand zum Abrechn aus un draach den Verlust ein.",
+      "Für Null haste zu hoch jereizt. Wähl Farbe oder Grand zum Abrechnen und trag den Verlust ein.",
+      "Für Null host z’hoch greizt. Suach Farb oder Grand aus und trag den Verlust ei."),
+    over:t('Überreizt','Overbid','Überreizt',undefined,undefined,"Överreizt","Überreizt","Überreizt","Überreizt"),won:t('Gewonnen','Won','Gwunna','Gwonnen','Gwonnen',"Wunnen","Gewonn","Jewonnen","Gwunna"),lost:t('Verloren','Lost','Valuan','Valorn','Verlorn',"Verloren","Verlorn","Verlorn","Valorn"),points:t('Punkte','points','Punkt',undefined,undefined,"Pünkt","Punkte","Punkte","Punkt"),
+    blockTitle:pad,table:t('Tisch','Table','Am Tisch','Am Tisch','Am Tisch',"Disch","Disch","Tisch","Tisch"),
+    counts:[t('3 Spieler','3 players','Zu dritt','Zu dritt','Zu dritt',"To drütt","Zu dritt","Zu dritt","Z’dritt"),t('4 Spieler · Geber setzt aus','4 players · dealer sits out','Zu viert · da Geber setzt aus','Zu viert · da Geber setzt aus','Zu viert · dr Geber setzt aus',"To veert · Geever sett ut","Zu viert · Geber setzt aus","Zu viert · Jeber setzt aus","Z’viert · da Geber setzt aus")],
+    solo:t('Alleinspieler','Declarer','Wer spüt allan?','Wer spüt allan?','Wer spielt alloan?',"Wokeen speelt alleen?","Wer schbield alleene?","Wer spielt alleene?","Wer spuit alloa?"),
+    result:t('Ergebnis','Result','Wia is ausganga?','Wie is ausgangen?','Wia isch ausgangen?',"Wo is dat utgahn?","Wie isses ausgegangn?","Wie isset ausjejangen?","Wia is ausganga?"),
+    player:t('Spieler','Player','Spieler',undefined,undefined,"Speler","Schbieler","Spieler","Spuier"),seat:t('Platz','Seat','Platz',undefined,undefined,"Platz","Blatz","Platz","Platz"),
+    status:t('Einfache Wertung ohne Turnierboni. Die Liste bleibt in diesem Browser. Die Tischgröße ist ab dem ersten Eintrag fest.','Simple scoring without tournament bonuses. This browser saves the list. The first entry locks the player count.','Ohne Turnierbonus. Da Browser speichat de Listn. Abm erstn Spü bleibt’s gleich vü Leit.','Ohne Turnierbonus. Da Browser speichert die Listn. Nachm ersten Spü bleibt’s gleich vü Leut.','Ohne Turnierbonus. Dr Browser speichert die Liste. Abm erschten Spiel bleibts gleich viel Leit.',
+      "Ahn Turnierbonus. De List blifft in dissen Browser. Na dat eerste Speel steiht de Tall vun de Spelers fast.",
+      "Ohne Turnierbonus. Die Liste bleibd im Browser. Nach’m erschten Schbiel steht de Schbielerzahl fest.",
+      "Ohne Turnierbonus. Die Liste bleibt im Browser. Nach’m ersten Spiel steht die Spielerzahl fest.",
+      "Ohne Turnierbonus. De Listn bleibt im Browser. Nachm erstn Spui steht de Spuierzahl fest."),
+    storage:t('Speichern fehlgeschlagen. Die Liste bleibt nur bis zum Schließen der Seite erhalten.','Storage unavailable. Closing the page will discard the list.',undefined,undefined,undefined,
+      "Speichern güng nich. Wenn du de Siet tomaakst, is de List weg.",
+      "Speichern ging nich. Machste die Seite zu, is de Liste weg.",
+      "Speichern jing nich. Machste die Seite zu, is die Liste weg.",
+      "Speichern is ned ganga. Machst de Seitn zua, is de Listn weg."),
+    undo:t('Letztes Spiel zurücknehmen','Undo last game','Letzts Spü zruck','Letztes Spü zruck','Letschts Spiel zruck',"Lest Speel torüchnehmen","Letztes Schbiel zurücknehm","Letztes Spiel zurücknehm","Letzts Spui zrucknehma"),
+    clear:t('Neue Liste','New list','Neiche Listn','Neue Listn','Neie Liste',"Niege List","Neue Liste","Neue Liste","Neie Listn"),
+    confirm:t('Alle Spiele löschen? Die Namen bleiben erhalten.','Clear all games? Names will be kept.','Olle Spü löschen? De Namen bleibn.','Alle Spü löschen? Die Namen bleibn.','Olle Spiele löschen? Die Namen bleibn.',
+      "All Spelen löschen? De Naams blievt.",
+      "Alle Schbiele löschen? De Nam bleibn.",
+      "Alle Spiele löschen? Die Namen bleibn.",
+      "Olle Spui löschn? De Nama bleibn."),
+    rulesTitle:t('Regeln am Tisch','How to play','So spü ma','So spü ma','So spiel ma',"So speelt wi","So schbieln mir","So spieln wa","So spui ma"),
     pdf:t('Internationale Skatordnung (PDF)','International Skat rules (German PDF)'),
-    tipTitle:t('Wie zähle ich die Spitzen?','How do I count matadors?','Wia zöh i de Spitzn?','Wie zähl i die Spitzn?','Wia zähl i die Spitzn?'),
-    tipStart:t('Zähle vom höchsten Trumpf abwärts.','Count from the highest trump down.','Fang beim höchstn Trumpf an.','Fang beim höchsten Trumpf an.','Fang beim hechschtn Trumpf an.'),
-    tipExplain:t('Hast du den höchsten Trumpf, zähle die eigenen Trümpfe bis zur ersten Lücke. Sonst zähle die fehlenden bis zum ersten eigenen. Beides zählt gleich. Bei Grand zählen nur die vier höchsten.','If you hold the top trump, count consecutive trumps from the top. Otherwise count the missing ones until your first trump. Both count equally. Grand has only four trumps.','Host den höchstn Trumpf, zöh deine bis zur erstn Lückn. Sunst zöh de, de da föhn, bis zum erstn eigenen. Beides zöht gleich. Beim Grand gibt’s nur vier Trümpf.','Hast den höchsten Trumpf, zähl deine bis zur ersten Lückn. Sonst zähl die, die dir fehln, bis zum ersten eigenen. Beides zählt gleich. Beim Grand gibt’s nur vier Trümpf.','Hosch den hechschtn Trumpf, zähl deine bis zur erschten Lückn. Sunscht zähl die, wo dir fahln, bis zum erschten eigenen. Beides zählt gleich. Beim Grand gibt’s lei vier Trümpf.'),
-    tipExample:t('Beispiel für Herz: Du hast die ersten zwei, der dritte fehlt. Mit zwei, Spiel drei ergibt 3 × 10 = 30. Prüfe danach die Spitzen mit dem Skat, auch bei Hand.','In Hearts you hold the top two but lack the third. Two matadors plus game gives 3 × 10 = 30. Recount with the skat afterwards, even in Hand.','Bei Herz host de erstn zwoa, da dritte fehlt. Mit zwoa, Spü drei macht 3 × 10 = 30. Zöh zum Schluss den Skat mit, a bei Hand.','Bei Herz hast die ersten zwa, da dritte fehlt. Mit zwa, Spü drei macht 3 × 10 = 30. Zähl am End den Skat mit, a bei Hand.','Bei Herz hosch die erschten zwoa, dr dritte fehlt. Mit zwoa, Spiel drei macht 3 × 10 = 30. Zähl zum Schluss den Skat mit, a bei Hand.'),
-    dealTitle:t('Geben und reizen','Dealing and bidding','Gebn und reizn','Gebn und reizn','Gebm und reizn'),
-    deal:t('Pro Farbe spielt ihr von 7 bis ','Each suit runs from 7 to ','Pro Farb spüts von 7 bis ','Pro Farb spüts von 7 bis ','Pro Farb spielts von 7 bis ')+ace+'. '+t('Im Uhrzeigersinn je drei Karten geben, zwei verdeckt als Skat ablegen, dann je vier und je drei geben. Zu viert pausiert der Geber. Danach gibt der linke Nachbar.','Deal clockwise in packets of three, put two face down as the skat, then deal four each and three each. With four players the dealer sits out. The deal passes left.','Gebts reihum im Uhrzeigersinn je drei '+card+', zwoa verdeckt in Skat, dann je vier und drei. Zu viert setzt da Geber aus. Dann gibt da Nächste links.','Gebts im Uhrzeigersinn je drei Koatn, zwa verdeckt in Skat, dann je vier und drei. Zu viert setzt da Geber aus. Dann gibt da Nächste links.','Gebts im Uhrzeigersinn je drei Kartn, zwoa verdeckt in Skat, nachher je vier und drei. Zu viert setzt dr Geber aus. Nachher gibt dr Nächschte links.'),
-    bidRules:t('Links vom Geber sitzt Vorhand. Mittelhand bietet, Vorhand hält oder passt. Nach jedem Halten muss Mittelhand erhöhen oder passen. Hinterhand reizt dann gegen den Verbliebenen. Passen beide Herausforderer, darf Vorhand für 18 spielen oder passen. Passen alle, wird neu gegeben.','Forehand sits left of the dealer. Middlehand bids and forehand holds or passes. After a hold, raise or pass. Rearhand then bids against the remaining player. If neither challenger bids, forehand may play for 18 or pass for a new deal.','Links vom Geber sitzt Vorhand. Mittelhand bietet, Vorhand hält oder passt. Hält Vorhand, muaß Mittelhand höher gehn oder passen. Hinterhand reizt dann gegen den, der übrig bleibt. Passen beide Herausforderer, darf Vorhand um 18 '+t('spielen','play','spün','spün','spieln')+' oder passen. Passen alle, gebts neu.'),
-    pickup:t('Nimm den Skat auf und drücke zwei Karten verdeckt oder lass ihn für Hand liegen. Sag dann dein Spiel an. Bei Ouvert zeigst du alle zehn Karten vor dem ersten Ausspiel.','Pick up the skat and discard two cards face down, or leave it untouched for Hand. Declare your game. For Ouvert, reveal all ten cards before the first lead.','Nimm den Skat und leg zwoa '+card+' verdeckt weg oder lass ihn für Hand liegn. Sag dann dei '+play+' an. Bei Ouvert zeigst vor dem ersten Stich alle zehn '+card+'.'),
-    trickTitle:t('Trumpf und Stichfolge','Trumps and tricks','Trumpf und Stich','Trumpf und Stich','Trumpf und Stich'),
-    play:t('Vorhand spielt aus. Bediene Farbe oder Trumpf, wenn möglich. Sonst darfst du trumpfen oder abwerfen. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Wer den Stich macht, spielt weiter.','Forehand leads. Follow suit, including trumps, if possible. Otherwise trump or discard. Highest trump wins, or the highest card of the suit led if no trump was played. The winner leads next.','Vorhand fangt an. Gib Farb oder Trumpf zu, wennst kannst. Sonst darfst stechn oder abwerfn. Da höchste Trumpf gewinnt, sonst die höchste von der ausgspülten Farb. Wer sticht, is wieder dran.','Vorhand fangt an. Gib Farb oder Trumpf zu, wennst kannst. Sonst darfst stechn oder abwerfn. Da höchste Trumpf gwinnt, sonst die höchste von der angspülten Farb. Wer sticht, is wieder dran.','Vorhand fangt an. Gib Farb oder Trumpf zua, wenn’s geht. Sunscht derfsch stechn oder abwerfn. Dr hechschte Trumpf gwinnt, sunscht die hechschte von der angspielten Farb. Wer sticht, isch wieder dran.'),
-    suit:t('Farbe · Höchste Trümpfe','Suit · Top trumps','Farb · Höchste Trümpf')+' ('+jack+' = '+lower+') · '+order+'. '+t('Dann folgt die Trumpffarbe. In allen Farben gilt','The trump suit follows. Each suit ranks','Dann kummt die Trumpffarb. In jeder Farb gilt')+' · '+trumpOrder+'.',
-    grand:'Grand · '+t('Nur diese vier sind Trumpf. Bei Farbe und Grand zählen sie nie zur aufgedruckten Farbe.','Only these four are trumps. In suit games and Grand they never belong to their printed suit.','Nur die vier san Trumpf. Bei Farb und Grand zähln die nie zur aufdruckten Farb.','Nur die vier san Trumpf. Bei Farb und Grand zähln die nie zur aufdruckten Farb.','Lei die vier sein Trumpf. Bei Farb und Grand zähln die nia zur aufdruckten Farb.'),
-    nullGame:'Null · '+t('Kein Trumpf, kein Stich erlaubt.','No trumps. Take no tricks.','Koa Trumpf, koa Stich.','Ka Trumpf, ka Stich.','Koan Trumpf, koan Stich.')+' '+nullOrder+'.',
-    eyes:eyesList+' '+t('Bei Farbe und Grand zählt der Skat für den Alleinspieler. Er braucht 61 Augen, der Gegenpartei reichen 60. Höchstens 30 Augen bedeuten Schneider, kein Stich Schwarz. Auch ein Stich ohne Augen zählt.','In suit games and Grand the skat belongs to the declarer, who needs 61 card points. Defenders need 60. At most 30 means Schneider, no tricks means Schwarz. Even a zero-point trick counts.','Bei Farb und Grand zählt da Skat für den, der allan spüt. Der braucht 61 Augn, den andern reichn 60. Bis 30 Augn bist Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt a.','Bei Farb und Grand zählt da Skat für den, der allan spüt. Der braucht 61 Augn, den andern reichen 60. Bis 30 Augn bist Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt a.','Bei Farb und Grand zählt dr Skat für den, der alloan spielt. Der braucht 61 Augn, den andern langen 60. Bis 30 Augn bisch Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt a.'),
-    formula:values+'. '+t('Grundwert × (Spitzen + Stufen). Spiel, Hand, Schneider und Schwarz zählen je eine Stufe. Nur bei Hand darfst du Schneider oder Schwarz ansagen. Jede Ansage erhöht den Faktor um eins. Schwarz angesagt schließt Schneider angesagt ein. Ouvert verlangt alle Stiche und zählt noch eine Stufe mehr.','Base value × (matadors + levels). Game, Hand, Schneider and Schwarz add one level each. Only Hand allows announcements. Each adds one, and announcing Schwarz includes announcing Schneider. Ouvert requires every trick and adds one more level.','Grundwert × (Spitzn + Stufn). '+play+', Hand, Schneider und Schwarz zähln je a Stufn. Nur bei Hand darfst Schneider oder Schwarz ansagn. Jede Ansag zählt extra. Sagst Schwarz an, is Schneider mit angsagt. Für Ouvert brauchst alle Stich und kriegst no a Stufn dazu.'),
-    loss:'Null 23 · Null Hand 35 · Null Ouvert 46 · Null Ouvert Hand 59. '+t('Verlorene Spiele zählen doppelt negativ. Bei Überreizen in Farbe oder Grand nimm mindestens das kleinste Vielfache des Grundwerts, das dein Gebot erreicht.','Losses score double negative. For an overbid in a suit game or Grand, use at least the smallest multiple of the base value that covers the bid.','Verlierst, zählt’s doppelt minus. Bei Farb oder Grand z’hoch greizt? Nimm mindestens des kleinste Vielfache vom Grundwert, des fürs Gebot reicht.')
+    tipTitle:t('Wie zähle ich die Spitzen?','How do I count matadors?','Wia zöh i de Spitzn?','Wie zähl i die Spitzn?','Wia zähl i die Spitzn?',"Wo tell ik de Spitzen?","Wie zählsch de Schbitzen?","Wie zähl ick die Spitzen?","Wia zähl i de Spitzn?"),
+    tipStart:t('Zähle vom höchsten Trumpf abwärts.','Count from the highest trump down.','Fang beim höchstn Trumpf an.','Fang beim höchsten Trumpf an.','Fang beim hechschtn Trumpf an.',"Fang bi den hööchsten Trump an.","Fang beim höchsten Drumpf an.","Fang beim höchsten Trumpf an.","Fang beim hechstn Trumpf o."),
+    tipExplain:t('Hast du den höchsten Trumpf, zähle die eigenen Trümpfe bis zur ersten Lücke. Sonst zähle die fehlenden bis zum ersten eigenen. Beides zählt gleich. Bei Grand zählen nur die vier höchsten.','If you hold the top trump, count consecutive trumps from the top. Otherwise count the missing ones until your first trump. Both count equally. Grand has only four trumps.','Host den höchstn Trumpf, zöh deine bis zur erstn Lückn. Sunst zöh de, de da föhn, bis zum erstn eigenen. Beides zöht gleich. Beim Grand gibt’s nur vier Trümpf.','Hast den höchsten Trumpf, zähl deine bis zur ersten Lückn. Sonst zähl die, die dir fehln, bis zum ersten eigenen. Beides zählt gleich. Beim Grand gibt’s nur vier Trümpf.','Hosch den hechschtn Trumpf, zähl deine bis zur erschten Lückn. Sunscht zähl die, wo dir fahln, bis zum erschten eigenen. Beides zählt gleich. Beim Grand gibt’s lei vier Trümpf.',
+      "Hest du den hööchsten Trump, tell dien egen bet to de eerste Lück. Sünst tell de, de di fehlt, bet to dien eersten Trump. Beides tellt gliek. Bi Grand gifft dat bloots veer Trümp.",
+      "Haste den höchsten Drumpf, zähl deine bis zur erschten Lügge. Sonst zähl die fehlenden bis zu deinem erschten. Beedes zählt gleich. Beim Grand gibt’s bloß vier Drümpfe.",
+      "Haste den höchsten Trumpf, zähl deine bis zur ersten Lücke. Sonst zähl die, die dir fehln, bis zum ersten eigenen. Beedet zählt gleich. Bei Grand jibt’s bloß vier Trümpfe.",
+      "Host den hechstn Trumpf, zähl deine bis zur erstn Lückn. Sunst zähl de, de da fehln, bis zum erstn eigenen. Beides zählt gleich. Beim Grand gibt’s bloß vier Trümpf."),
+    tipExample:t('Beispiel für Herz: Du hast die ersten zwei, der dritte fehlt. Mit zwei, Spiel drei ergibt 3 × 10 = 30. Prüfe danach die Spitzen mit dem Skat, auch bei Hand.','In Hearts you hold the top two but lack the third. Two matadors plus game gives 3 × 10 = 30. Recount with the skat afterwards, even in Hand.','Bei Herz host de erstn zwoa, da dritte fehlt. Mit zwoa, Spü drei macht 3 × 10 = 30. Zöh zum Schluss den Skat mit, a bei Hand.','Bei Herz hast die ersten zwa, da dritte fehlt. Mit zwa, Spü drei macht 3 × 10 = 30. Zähl am End den Skat mit, a bei Hand.','Bei Herz hosch die erschten zwoa, dr dritte fehlt. Mit zwoa, Spiel drei macht 3 × 10 = 30. Zähl zum Schluss den Skat mit, a bei Hand.',
+      "Bi Hart hest du de eersten twee, de drüdde fehlt. Mit twee, Speel dree maakt 3 × 10 = 30. Tell den Skat achteran mit, ok bi Hand.",
+      "Bei Herz haste de erschten zwee, der dritte fehlt. Mit zwee, Schbiel drei macht 3 × 10 = 30. Zähl am Ende den Skat mit, ooch bei Hand.",
+      "Bei Herz haste die ersten zwee, der dritte fehlt. Mit zwee, Spiel drei macht 3 × 10 = 30. Zähl am Ende den Skat mit, ooch bei Hand.",
+      "Bei Herz host de erstn zwoa, da dritte fehlt. Mit zwoa, Spui drei macht 3 × 10 = 30. Zähl zum Schluss den Skat mit, aa bei Hand."),
+    dealTitle:t('Geben und reizen','Dealing and bidding','Gebn und reizn','Gebn und reizn','Gebm und reizn',"Geven un reizen","Gebn un reizn","Jeben und reizen","Gebn und reizn"),
+    deal:t('Pro Farbe spielt ihr von 7 bis ','Each suit runs from 7 to ','Pro Farb spüts von 7 bis ','Pro Farb spüts von 7 bis ','Pro Farb spielts von 7 bis ',"Vun jede Farv nehmt ji 7 bet ","Je Farbe schbield ihr von 7 bis ","Pro Farbe spielt ihr von 7 bis ","Pro Farb spuits vo 7 bis ")+ace+'. '+t('Im Uhrzeigersinn je drei Karten geben, zwei verdeckt als Skat ablegen, dann je vier und je drei geben. Zu viert pausiert der Geber. Danach gibt der linke Nachbar.','Deal clockwise in packets of three, put two face down as the skat, then deal four each and three each. With four players the dealer sits out. The deal passes left.','Gebts reihum im Uhrzeigersinn je drei '+card+', zwoa verdeckt in Skat, dann je vier und drei. Zu viert setzt da Geber aus. Dann gibt da Nächste links.','Gebts im Uhrzeigersinn je drei Koatn, zwa verdeckt in Skat, dann je vier und drei. Zu viert setzt da Geber aus. Dann gibt da Nächste links.','Gebts im Uhrzeigersinn je drei Kartn, zwoa verdeckt in Skat, nachher je vier und drei. Zu viert setzt dr Geber aus. Nachher gibt dr Nächschte links.',
+      "Geevt reegüm mit de Klock je dree Koorten, twee verdeckt in’n Skat, denn je veer un dree. To veert sett de Geever ut. Denn gifft de Neegste linkerhand.",
+      "Gebt im Uhrzeigersinn je drei Kardn, zwee verdeckt in’n Skat, dann je vier un drei. Zu viert setzt der Geber aus. Dann gibt der links daneben.",
+      "Jebt im Uhrzeigersinn je drei Karten, zwee verdeckt in’n Skat, dann je vier und drei. Zu viert setzt der Jeber aus. Dann jibt der links daneben.",
+      "Gebts im Uhrzeigersinn je drei Kartn, zwoa verdeckt in Skat, dann je vier und drei. Z’viert setzt da Geber aus. Dann gibt da Nächste links."),
+    bidRules:t('Links vom Geber sitzt Vorhand. Mittelhand bietet, Vorhand hält oder passt. Nach jedem Halten muss Mittelhand erhöhen oder passen. Hinterhand reizt dann gegen den Verbliebenen. Passen beide Herausforderer, darf Vorhand für 18 spielen oder passen. Passen alle, wird neu gegeben.','Forehand sits left of the dealer. Middlehand bids and forehand holds or passes. After a hold, raise or pass. Rearhand then bids against the remaining player. If neither challenger bids, forehand may play for 18 or pass for a new deal.','Links vom Geber sitzt Vorhand. Mittelhand bietet, Vorhand hält oder passt. Hält Vorhand, muaß Mittelhand höher gehn oder passen. Hinterhand reizt dann gegen den, der übrig bleibt. Passen beide Herausforderer, darf Vorhand um 18 '+t('spielen','play','spün','spün','spieln')+' oder passen. Passen alle, gebts neu.',undefined,undefined,
+      "Links vun’n Geever sitt Vorhand. Mittelhand bött, Vorhand höllt oder passt. Höllt Vorhand, mutt Mittelhand höger beden oder passen. Denn reizt Hinterhand gegen den, de överblifft. Passt beid, kann Vorhand för 18 spelen oder passen. Passt all, warrt nieg geven.",
+      "Links vom Geber sitzt Vorhand. Mittelhand bietet, Vorhand hält oder passt. Hält Vorhand, muss Mittelhand höher gehn oder passen. Dann reizt Hinterhand geegn den, der übrig bleibd. Passen beede, darf Vorhand für 18 schbieln oder passen. Passen alle, wird neu gegebn.",
+      "Links vom Jeber sitzt Vorhand. Mittelhand bietet, Vorhand hält oder passt. Hält Vorhand, muss Mittelhand höher jehn oder passen. Dann reizt Hinterhand jejen den, der übrig bleibt. Passen beede, darf Vorhand für 18 spieln oder passen. Passen alle, wird neu jejeben.",
+      "Links vom Geber sitzt Vorhand. Mittelhand bietet, Vorhand hält oder passt. Hält Vorhand, muaß Mittelhand höher geh oder passen. Dann reizt Hinterhand gegn den, der übrig bleibt. Passen beide, derf Vorhand für 18 spuin oder passen. Passen olle, werd neu gebn."),
+    pickup:t('Nimm den Skat auf und drücke zwei Karten verdeckt oder lass ihn für Hand liegen. Sag dann dein Spiel an. Bei Ouvert zeigst du alle zehn Karten vor dem ersten Ausspiel.','Pick up the skat and discard two cards face down, or leave it untouched for Hand. Declare your game. For Ouvert, reveal all ten cards before the first lead.','Nimm den Skat und leg zwoa '+card+' verdeckt weg oder lass ihn für Hand liegn. Sag dann dei '+play+' an. Bei Ouvert zeigst vor dem ersten Stich alle zehn '+card+'.',undefined,undefined,
+      "Nimm den Skat op un legg twee Koorten verdeckt weg oder laat em för Hand liggen. Segg dien Speel an. Bi Ouvert wies all teihn Koorten vör dat eerste Utspelen.",
+      "Nimm den Skat off un legg zwee Kardn verdeckt weg oder lass’n für Hand liegn. Saach dei Schbiel an. Bei Ouvert zeigste alle zehn Kardn vorm erschten Ausschbieln.",
+      "Nimm den Skat uff und leg zwee Karten verdeckt weg oder lass ihn für Hand liejen. Sag dein Spiel an. Bei Ouvert zeigste alle zehn Karten vorm ersten Ausspiel.",
+      "Nimm an Skat auf und leg zwoa Kartn verdeckt weg oder lass’n für Hand liegn. Sag dei Spui o. Bei Ouvert zoagst olle zehn Kartn vorm erstn Ausspuin."),
+    trickTitle:t('Trumpf und Stichfolge','Trumps and tricks','Trumpf und Stich','Trumpf und Stich','Trumpf und Stich',"Trump un Steken","Drumpf un Stiche","Trumpf und Stiche","Trumpf und Stich"),
+    play:t('Vorhand spielt aus. Bediene Farbe oder Trumpf, wenn möglich. Sonst darfst du trumpfen oder abwerfen. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Wer den Stich macht, spielt weiter.','Forehand leads. Follow suit, including trumps, if possible. Otherwise trump or discard. Highest trump wins, or the highest card of the suit led if no trump was played. The winner leads next.','Vorhand fangt an. Gib Farb oder Trumpf zu, wennst kannst. Sonst darfst stechn oder abwerfn. Da höchste Trumpf gewinnt, sonst die höchste von der ausgspülten Farb. Wer sticht, is wieder dran.','Vorhand fangt an. Gib Farb oder Trumpf zu, wennst kannst. Sonst darfst stechn oder abwerfn. Da höchste Trumpf gwinnt, sonst die höchste von der angspülten Farb. Wer sticht, is wieder dran.','Vorhand fangt an. Gib Farb oder Trumpf zua, wenn’s geht. Sunscht derfsch stechn oder abwerfn. Dr hechschte Trumpf gwinnt, sunscht die hechschte von der angspielten Farb. Wer sticht, isch wieder dran.',
+      "Vorhand speelt ut. Bedeen Farv oder Trump, wenn du kannst. Sünst dörvst du trumpen oder afsmieten. De hööchste Trump winnt, sünst de hööchste Koort vun de utspeelte Farv. Wokeen den Steek maakt, speelt ut.",
+      "Vorhand schbield aus. Bedien Farbe oder Drumpf, wenn de kannst. Sonst darfste stechn oder abwerfn. Der höchste Drumpf gewinnt, sonst de höchste Kardde von der angespieldn Farbe. Wer sticht, is dran.",
+      "Vorhand spielt aus. Bedien Farbe oder Trumpf, wenn de kannst. Sonst darfste stechen oder abwerfen. Der höchste Trumpf jewinnt, sonst die höchste Karte der anjespielten Farbe. Wer sticht, is dran.",
+      "Vorhand spuit aus. Gib Farb oder Trumpf zua, wennst kannst. Sunst derfst stecha oder abwerfa. Da hechste Trumpf gwinnt, sunst de hechste Kartn vo da ogspuitn Farb. Wer sticht, spuit aus."),
+    suit:t('Farbe · Höchste Trümpfe','Suit · Top trumps','Farb · Höchste Trümpf',undefined,undefined,"Farv · Hööchste Trümp","Farbe · Höchste Drümpfe","Farbe · Höchste Trümpfe","Farb · Hechste Trümpf")+' ('+jack+' = '+lower+') · '+order+'. '+t('Dann folgt die Trumpffarbe. In allen Farben gilt','The trump suit follows. Each suit ranks','Dann kummt die Trumpffarb. In jeder Farb gilt',undefined,undefined,
+      "Denn kummt de Trumpfarv. In all Farven gellt",
+      "Dann kommt de Drumpffarbe. In allen Farbn gilt",
+      "Dann kommt die Trumpffarbe. In allen Farben jilt",
+      "Dann kimmt de Trumpffarb. In olle Farbn gilt")+' · '+trumpOrder+'.',
+    grand:'Grand · '+t('Nur diese vier sind Trumpf. Bei Farbe und Grand zählen sie nie zur aufgedruckten Farbe.','Only these four are trumps. In suit games and Grand they never belong to their printed suit.','Nur die vier san Trumpf. Bei Farb und Grand zähln die nie zur aufdruckten Farb.','Nur die vier san Trumpf. Bei Farb und Grand zähln die nie zur aufdruckten Farb.','Lei die vier sein Trumpf. Bei Farb und Grand zähln die nia zur aufdruckten Farb.',
+      "Bloots disse veer sünd Trump. Bi Farv un Grand höört se nie to de Farv op de Koort.",
+      "Bloß die viere sin Drumpf. Bei Farbe un Grand zähln se nie zur uffgedruckten Farbe.",
+      "Bloß die viere sind Trumpf. Bei Farbe und Grand zähln se nie zur uffjedruckten Farbe.",
+      "Bloß de vier san Trumpf. Bei Farb und Grand zähln’s nia zur aufdrucktn Farb."),
+    nullGame:'Null · '+t('Kein Trumpf, kein Stich erlaubt.','No trumps. Take no tricks.','Koa Trumpf, koa Stich.','Ka Trumpf, ka Stich.','Koan Trumpf, koan Stich.',"Keen Trump, keen Steek.","Keen Drumpf, keen Stich.","Keen Trumpf, keen Stich.","Koa Trumpf, koa Stich.")+' '+nullOrder+'.',
+    eyes:eyesList+' '+t('Bei Farbe und Grand zählt der Skat für den Alleinspieler. Er braucht 61 Augen, der Gegenpartei reichen 60. Höchstens 30 Augen bedeuten Schneider, kein Stich Schwarz. Auch ein Stich ohne Augen zählt.','In suit games and Grand the skat belongs to the declarer, who needs 61 card points. Defenders need 60. At most 30 means Schneider, no tricks means Schwarz. Even a zero-point trick counts.','Bei Farb und Grand zählt da Skat für den, der allan spüt. Der braucht 61 Augn, den andern reichn 60. Bis 30 Augn bist Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt a.','Bei Farb und Grand zählt da Skat für den, der allan spüt. Der braucht 61 Augn, den andern reichen 60. Bis 30 Augn bist Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt a.','Bei Farb und Grand zählt dr Skat für den, der alloan spielt. Der braucht 61 Augn, den andern langen 60. Bis 30 Augn bisch Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt a.',
+      "Bi Farv un Grand tellt de Skat för den Alleenspeler. He bruukt 61 Ogen, de annern 60. Mit hööchstens 30 Ogen büst du Schneider, ahn Steek Schwarz. Ok en Steek ahn Ogen tellt.",
+      "Bei Farbe un Grand zählt der Skat für’n Alleinschbieler. Der braucht 61 Oogn, de andern 60. Bis 30 Oogn biste Schneider, ohne Stich Schwarz. Ooch’n Stich ohne Oogn zählt.",
+      "Bei Farbe und Grand zählt der Skat für’n Alleinspieler. Der braucht 61 Oogen, die andern 60. Bis 30 Oogen biste Schneider, ohne Stich Schwarz. Ooch’n Stich ohne Oogen zählt.",
+      "Bei Farb und Grand zählt da Skat für den, der alloa spuit. Der braucht 61 Augn, de andern 60. Bis 30 Augn bist Schneider, ohne Stich Schwarz. A Stich ohne Augn zählt aa."),
+    formula:values+'. '+t('Grundwert × (Spitzen + Stufen). Spiel, Hand, Schneider und Schwarz zählen je eine Stufe. Nur bei Hand darfst du Schneider oder Schwarz ansagen. Jede Ansage erhöht den Faktor um eins. Schwarz angesagt schließt Schneider angesagt ein. Ouvert verlangt alle Stiche und zählt noch eine Stufe mehr.','Base value × (matadors + levels). Game, Hand, Schneider and Schwarz add one level each. Only Hand allows announcements. Each adds one, and announcing Schwarz includes announcing Schneider. Ouvert requires every trick and adds one more level.','Grundwert × (Spitzn + Stufn). '+play+', Hand, Schneider und Schwarz zähln je a Stufn. Nur bei Hand darfst Schneider oder Schwarz ansagn. Jede Ansag zählt extra. Sagst Schwarz an, is Schneider mit angsagt. Für Ouvert brauchst alle Stich und kriegst no a Stufn dazu.',undefined,undefined,
+      "Grundweert × (Spitzen + Stopen). Speel, Hand, Schneider un Schwarz tellt je een Stoop. Bloots bi Hand dörvst du Schneider oder Schwarz anseggen. Elke Ansaag tellt extra. Schwarz anseggt slütt Schneider anseggt in. För Ouvert bruukst du all Steken un kriggst noch een Stoop dorto.",
+      "Grundwert × (Schbitzen + Stufn). Schbiel, Hand, Schneider un Schwarz zähln je eene Stufe. Bloß bei Hand darfste Schneider oder Schwarz ansagn. Jede Ansage zählt extra. Schwarz angesacht schließt Schneider angesacht ein. Für Ouvert brauchste alle Stiche un kriegst noch eene Stufe dazu.",
+      "Grundwert × (Spitzen + Stufen). Spiel, Hand, Schneider und Schwarz zähln je eene Stufe. Bloß bei Hand darfste Schneider oder Schwarz ansagen. Jede Ansage zählt extra. Schwarz anjesagt schließt Schneider anjesagt ein. Für Ouvert brauchste alle Stiche und kriegst noch eene Stufe dazu.",
+      "Grundwert × (Spitzn + Stufn). Spui, Hand, Schneider und Schwarz zähln je a Stufn. Bloß bei Hand derfst Schneider oder Schwarz osagn. Jede Ansag zählt extra. Schwarz ogsagt schließt Schneider ogsagt ei. Für Ouvert brauchst olle Stich und kriagst no a Stufn dazua."),
+    loss:'Null 23 · Null Hand 35 · Null Ouvert 46 · Null Ouvert Hand 59. '+t('Verlorene Spiele zählen doppelt negativ. Bei Überreizen in Farbe oder Grand nimm mindestens das kleinste Vielfache des Grundwerts, das dein Gebot erreicht.','Losses score double negative. For an overbid in a suit game or Grand, use at least the smallest multiple of the base value that covers the bid.','Verlierst, zählt’s doppelt minus. Bei Farb oder Grand z’hoch greizt? Nimm mindestens des kleinste Vielfache vom Grundwert, des fürs Gebot reicht.',undefined,undefined,
+      "Verlüüst du, tellt dat dubbelt minus. Bi Farv oder Grand överreizt? Nimm tominnst dat lüttste Veelfache vun’n Grundweert, dat för dien Gebott langt.",
+      "Verlierste, zählt’s doppelt minus. Bei Farbe oder Grand überreizt? Nimm mindestens das kleenste Vielfache vom Grundwert, das fürs Gebot reicht.",
+      "Verlierste, zählt dit doppelt minus. Bei Farbe oder Grand überreizt? Nimm mindestens dit kleenste Vielfache vom Grundwert, wat fürs Jebot reicht.",
+      "Verlierst, zählt’s doppelt minus. Bei Farb oder Grand z’hoch greizt? Nimm mindestens des kloanste Vielfache vom Grundwert, des fürs Gebot langt.")
   }
 }
 
@@ -538,7 +644,7 @@ function localize(){
   const ids=['mode','tops','result']
   const values=ids.map(id=>$(id).value)
   words=translations(state.language,state.deck==='dd')
-  document.documentElement.lang=state.language==='en'?'en':'de-AT'
+  document.documentElement.lang=({en:'en',nds:'nds',mv:'de-AT',wi:'de-AT',ti:'de-AT',by:'bar'})[state.language] || 'de-DE'
   document.title='Skat · '+words.back.slice(2)
   document.querySelectorAll('[data-msg]').forEach(el=>el.textContent=words[el.dataset.msg])
   document.querySelector('[data-msg=tops]').textContent=words.hand
@@ -557,7 +663,7 @@ function localize(){
     const title=id==='count'?words.table:id==='points'?words.scoreTitle:words[id]
     $(id+'Info').setAttribute('aria-label','Info · '+title)
   }
-  $('closeHelp').setAttribute('aria-label',state.language==='en'?'Close':'Schließen')
+  $('closeHelp').setAttribute('aria-label',state.language==='en'?'Close':state.language==='nds'?'Tomaken':'Schließen')
   setup()
   ids.forEach((id,i)=>{if(values[i]) $(id).value=values[i]})
   drawCards()
