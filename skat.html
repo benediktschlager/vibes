@@ -133,6 +133,15 @@ h2{margin-bottom:14px}
   #language button:nth-child(3){grid-column:span 6}
   #language button:nth-child(4),#language button:nth-child(5){grid-column:span 4}
 }
+#guide{counter-reset:step}
+#guide details{counter-increment:step;overflow-wrap:anywhere}
+#guide summary::before{content:counter(step) " · ";color:var(--green)}
+#guide table{width:100%;border-collapse:collapse;font-size:15px}
+#guide th,#guide td{padding:9px 5px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+#guide th{width:44%}
+#guide .example{white-space:pre-line;background:#e6f0e9;padding:12px;border-radius:10px;line-height:1.6}
+#guide details>:last-child{margin-bottom:0}
+#basics{margin:0;color:var(--quiet)}
 </style><script defer src="./offline.js"></script>
 </head>
 <body>
@@ -179,19 +188,9 @@ h2{margin-bottom:14px}
 <button id="undo"><span data-msg="undo"></span></button> <button id="clear"><span data-msg="clear"></span></button>
 </section>
 <section id="rules" hidden><h2><span data-msg="rulesTitle"></span></h2>
-<details open><summary data-msg="dealTitle"></summary>
-<p data-msg="deal"></p>
-<p data-msg="bidRules"></p>
-<p data-msg="pickup"></p></details>
-<details><summary data-msg="trickTitle"></summary>
-<p data-msg="play"></p>
-<p data-msg="suit"></p>
-<p data-msg="grand"></p>
-<p data-msg="nullGame"></p></details>
-<details><summary data-msg="scoreTitle"></summary>
-<p data-msg="eyes"></p>
-<p data-msg="formula"></p>
-<p data-msg="loss"></p></details>
+<p id="basics"></p>
+<div class="line"><button class="link" id="outline"></button><button class="link" id="expand"></button></div>
+<div id="guide"></div>
 <p><a href="https://dskv.de/app/uploads/sites/43/2022/11/ISkO-2022.pdf"><span data-msg="pdf"></span></a></p></section></main>
 <template id="suitArt">
       <svg viewBox="0 0 24 24"><path fill="#e0525d" d="M12 21.3c-.3 0-.6-.1-.8-.3C8.3 18.7 2.4 14.3 2.4 8.9c0-3 2.4-5.4 5.3-5.4 1.8 0 3.3.9 4.3 2.4 1-1.5 2.5-2.4 4.3-2.4 2.9 0 5.3 2.4 5.3 5.4 0 5.4-5.9 9.8-8.8 12.1-.2.2-.5.3-.8.3z"/></svg>
@@ -641,10 +640,113 @@ for(const link of document.querySelectorAll('a[href^="#"]')){
     navigate(link.hash)
   }
 }
+function ruleGuide(w,lang){
+  const tr=(de,en,nds)=>lang==='en'?en:lang==='nds'?nds:de
+  const [,hearts,spades]=w.names
+  const solo=tr('Alleinspieler','Declarer','Alleenspeler')
+  const opponents=tr('Gegenpartei','Defenders','Gegenspelers')
+  const front=tr('Vorhand','Forehand','Vorhand')
+  const middle=tr('Mittelhand','Middlehand','Middelhand')
+  const rear=tr('Hinterhand','Rearhand','Achterhand')
+  const guide=$('guide')
+  const previous=Array.from(guide.children,d=>d.open)
+  guide.replaceChildren()
+  function chapter(title,...parts){
+    const d=document.createElement('details'), summary=document.createElement('summary')
+    d.open=previous[guide.children.length]??true
+    summary.textContent=title
+    d.append(summary)
+    for(const text of parts){
+      if(typeof text==='string'){
+        const p=document.createElement('p')
+        p.textContent=text
+        d.append(p)
+      }else d.append(text)
+    }
+    guide.append(d)
+  }
+  function table(rows){
+    const el=document.createElement('table')
+    for(const row of rows){
+      const line=el.insertRow()
+      row.forEach((value,i)=>{
+        const cell=document.createElement(i?'td':'th')
+        if(!i)cell.scope='row'
+        cell.textContent=value
+        line.append(cell)
+      })
+    }
+    return el
+  }
+  function example(text){
+    const p=document.createElement('p')
+    p.className='example'
+    p.textContent=text
+    return p
+  }
+  $('outline').textContent=tr('Nur Überschriften','Headings only','Bloots Överschriften')
+  $('expand').textContent=tr('Alles zeigen','Show all','All wiesen')
+  $('basics').textContent=w.intro
+  chapter(tr('Ziel und Sitzordnung','Goal and seats','Teel un Sitten'),
+    tr('Wer das Reizen gewinnt, spielt allein gegen die beiden anderen. Die Gegenspieler bilden für dieses Spiel ein Team und zählen ihre Stiche zusammen.','The winner of the bidding plays alone against the other two. The defenders pool their tricks for this deal.','Wokeen dat Reizen winnt, speelt alleen gegen de annern twee. De beiden tellt ehr Steken tosamen.'),
+    table([[solo,tr('Farbe oder Grand ab 61 von 120 Augen','Suit or Grand with 61 of 120 points','Farv oder Grand vun 61 vun 120 Ogen an')],[opponents,tr('60 Augen reichen. Bei 60 : 60 gewinnt das Team.','60 points suffice. A 60–60 tie goes to the defenders.','60 Ogen langt. Bi 60 : 60 winnt de Gegenspelers.')],['Null',tr('Der Alleinspieler darf keinen Stich machen.','The declarer must take no tricks.','De Alleenspeler dörv keen Steek maken.')]]),
+    tr('Das gilt für einfache Spiele. Ansagen und das letzte Gebot können mehr verlangen.','These are the basic targets. Announcements and the final bid can raise them.','Dat sünd de Grundregeln. Ansaag un Gebott köönt mehr verlangen.'),
+    tr('Links vom Geber beginnt Vorhand. Im Uhrzeigersinn folgen Mittelhand und Hinterhand. Zu dritt ist der Geber selbst Hinterhand. Zu viert gibt er nur und schaut zu.','Forehand sits left of the dealer, followed clockwise by middlehand and rearhand. With three players the dealer is rearhand. With four the dealer sits out.','Links vun den Geever sitt Vorhand, denn kummt Middelhand un Achterhand. To drütt is de Geever Achterhand, to veert kiekt he to.'))
+  chapter(tr('Mischen und geben','Shuffle and deal','Mischen un geven'),
+    tr('Der Geber mischt. Rechts von ihm wird abgehoben. Beide Stapel müssen mindestens vier Karten haben. Der untere Stapel kommt nach oben.','The dealer shuffles. The player on the right cuts, leaving at least four cards in each pile. Put the bottom pile on top.','De Geever mischt. Rechts vun em warrt afheevt. Op jeden Stapel blievt tominnst veer Koorten. De ünnerste Stapel kummt na baven.'),
+    w.deal,example(tr('Kontrolle vor dem Reizen · 3 × 10 Handkarten + 2 verdeckte Karten im Skat = 32. Niemand sieht den Skat an.','Check before bidding · 3 hands of 10 + 2 face down in the skat = 32. Nobody looks at the skat.','Vör dat Reizen · 3 × 10 Koorten op de Hand + 2 verdeckt in’n Skat = 32. Keeneen kiekt in den Skat.')))
+  chapter(tr('Spielarten und Kartenrang','Contracts and card ranks','Speelorten un Koorten'),
+    tr('Von hoch nach niedrig. Bei Farbe gibt es elf Trümpfe, bei Grand vier, bei Null keinen.','Highest first. A suit game has eleven trumps, Grand four and Null none.','Vun hooch na siet. Bi Farv gifft dat ölven Trümp, bi Grand veer, bi Null keen.'),
+    w.suit,w.grand,w.nullGame,
+    table([[tr('Grundwerte','Base values','Grundweerten'),w.names.map((n,i)=>n+' '+(9+i)).join(' · ')+' · Grand 24'],['Null','23 · Hand 35 · Ouvert 46 · Ouvert Hand 59']]))
+  chapter(w.tipTitle,w.definition,w.order,w.tipExplain,example(w.withTwo+'\n'+w.withoutTwo),
+    tr('Bei Farbe geht die Reihe nach den vier höchsten Trümpfen in der Trumpffarbe weiter. Hast du alle vier und das Trumpf-Ass, aber nicht die Trumpf-Zehn, spielst du mit fünf.','In a suit game, continue down the trump suit after the top four. Holding all four and the trump ace but missing the trump ten means “with five”.','Bi Farv geiht dat na de veer hööchsten Trümp in de Trumpfarv wieder. Hest du de veer un dat Trump-Ass, man nich de Teihn, speelst du mit fief.'),
+    w.tipExample,
+    tr('Für ein einfaches Spiel mit Skataufnahme rechne Grundwert × (Spitzen + 1). Bei Hand kommt eine weitere Stufe dazu. Null hat feste Werte.','For a basic pickup game use base value × (matadors + 1). Hand adds one more level. Null values are fixed.','Bi en eenfach Speel mit Skat reken Grundweert × (Spitzen + 1). Hand gifft noch een Stoop. Null hett faste Weerten.'))
+  const hold=tr('halte','hold','holl'),pass=tr('passe','pass','pass')
+  chapter(tr('Reizen am Beispiel','Bidding example','So geiht dat Reizen'),
+    tr('Du bietest Spielpunkte, keine Augen. Wer das höchste Gebot abgibt oder hält, muss mindestens diesen Spielwert erreichen. Gebote, Halten und Passen sind bindend. Gültige Werte darfst du überspringen.','Bid game value, not card points. Whoever makes or holds the highest bid must match it with their game value. Bids, holds and passes are binding. You can skip valid bids.','Du böttst Speelpünkt, keen Ogen. Wokeen dat hööchste Gebott maakt oder höllt, mutt den Weert halen. Beden, Hollen un Passen gellt. Du dörvst Weerten överspringen.'),
+    example([...bids].sort((a,b)=>a-b).slice(0,20).join(' · ')+' …'),
+    w.bidRules,
+    table([[middle+' → '+front,'18 → '+hold], [middle+' → '+front,'20 → '+hold],[middle,pass],[rear+' → '+front,'22 → '+hold],[rear,pass]]),
+    tr('Vorhand spielt allein für mindestens 22. Ein einfaches Herzspiel mit einer Spitze wäre nur 20 wert. Mit zwei Spitzen reichen 30. Passen alle, gibt der Nächste. Es gibt keine Punkte und keinen automatischen Ramsch.','Forehand plays for at least 22. A simple Hearts game with one matador is worth only 20. With two, 30 is enough. If all pass, the deal moves on. No points or automatic Ramsch.','Vorhand speelt alleen för tominnst 22. Hart mit een is bloots 20 weert, mit twee langt 30. Passt all, gifft de Neegste. Keen Pünkt un keen Ramsch.'))
+  chapter(tr('Skat drücken und ansagen','Discard and declare','Drücken un anseggen'),
+    w.pickup,
+    tr('Nach dem Drücken hast du wieder zehn Karten. Die beiden abgelegten Karten gehören dir. Nach der Aufnahme ist Hand ausgeschlossen. Sage die genaue Spielart vor dem ersten Ausspiel an.','After discarding you have ten cards again. Both discards belong to you. Picking up rules out Hand. Declare the full contract before the first lead.','Na dat Drücken hest du wedder teihn Koorten. De twee afleggt Koorten höört di. Na dat Opnehmen geiht Hand nich mehr. Segg dien Speel vör dat Utspelen an.'),
+    w.announcements,
+    tr('Bei Null Ouvert darfst du den Skat aufnehmen. Bei Null Ouvert Hand bleibt er zu. Offen liegen nur die Karten des Alleinspielers.','Null Ouvert allows pickup. Null Ouvert Hand leaves the skat untouched. Only the declarer shows their hand.','Bi Null Ouvert dörvst du den Skat opnehmen. Bi Null Ouvert Hand blifft he liggen. Bloots de Alleenspeler wiest sien Koorten.'))
+  chapter(w.trickTitle,
+    tr('Vorhand beginnt auch dann, wenn jemand anders allein spielt. Pro Stich legt jeder im Uhrzeigersinn genau eine Karte. Nach zehn Stichen sind alle Handkarten gespielt. Null endet schon beim ersten Stich des Alleinspielers.','Forehand always leads first, even when defending. Each player plays one card clockwise per trick. Ten tricks use up all cards. Null ends as soon as the declarer takes a trick.','Vorhand fangt jümmers an. Reegüm leggt elkeen een Koort. Na teihn Steken is de Hand leddig. Bi Null is bi den eersten Steek vun den Alleenspeler Sluss.'),
+    w.play,
+    tr('Du musst bedienen, aber weder höher spielen noch stechen. Wer die Farbe nicht hat, darf auch eine beliebige andere Karte abwerfen. Auf Trumpf ist jeder Trumpf erlaubt.','You must follow suit but need not beat the current winner. If void, you can discard any card. Any trump follows a trump lead.','Du muttst bedienen, man nich höger spelen. Hest du de Farv nich, dörvst du elke Koort afsmieten. Op Trump geiht elke Trump.'),
+    example(hearts+' · '+front+' '+spades+' A → '+middle+' '+spades+' 7 → '+rear+' '+hearts+' 8\n'+
+      tr('Hinterhand hat keine Karte der ausgespielten Farbe und sticht mit der Trumpf-Acht. Sie erhält alle drei Karten mit 11 Augen und spielt als Nächste aus.','Rearhand is void in the led suit and trumps with the eight. Rearhand takes all three cards worth 11 points and leads next.','Achterhand hett de Farv nich un stickt mit de Trump-Acht. Se kriggt de dree Koorten mit 11 Ogen un speelt nu ut.')),
+    tr('Wichtig im selben Beispiel','In the same example','Bi dit Bispill')+' · '+spades+' '+w.jack+' '+tr('ist Trumpf. Wer nur diese Karte der gedruckten Farbe hat, muss sie nicht auf das Ass legen.','is a trump. If it is your only card printed in the led suit, you need not play it on the ace.','is Trump. Is dat dien eenzige Koort mit dit Teken, muttst du ehr nich op dat Ass leggen.'))
+  chapter(w.scoreTitle,w.eyes,
+    tr('Zählt die Stiche beider Seiten getrennt und rechnet den Skat zum Alleinspieler. Die Summe muss 120 ergeben. Auch beim Handspiel zählt der ungesehene Skat für Augen und Spitzen.','Count each side separately. Add the skat to the declarer. The total must be 120. Even in Hand, the unseen skat counts for card points and matadors.','Tellt beid Sieden extra. De Skat höört den Alleenspeler. Tosamen sünd dat 120. Ok bi Hand tellt de Skat för Ogen un Spitzen.'),
+    w.formula,
+    table([[w.modes[0],'+1'],[w.modes[0]+' · Schneider','+2'],[w.modes[0]+' · Schwarz','+3'],['Hand','+2'],['Hand · Schneider','+3'],['Hand · Schwarz','+4'],[w.modes[2],'+4'],[w.modes[2]+' + Schwarz','+5'],[w.modes[3],'+6'],[w.modes[4],'+7']]),
+    tr('Die Tabelle zeigt die Stufen zusätzlich zu den Spitzen. Nur eine Zeile verwenden. Unangesagtes Schwarz zählt Schneider und Schwarz. Nach einer verfehlten Ansage verlierst du mindestens auf der angesagten Stufe.','Pick one row and add it to the matadors. Unannounced Schwarz counts both Schneider and Schwarz. Missing an announcement loses at least at the announced level.','Nimm een Reeg un tell de Stopen to de Spitzen. Schwarz ahn Ansaag tellt Schneider un Schwarz. Verfehlst du dien Ansaag, verlüüst du tominnst op disse Stoop.'),
+    w.loss,
+    example(tr('Null ohne Skataufnahme ist Null Hand. Kein Stich ergibt +35 Punkte. Schon ein einziger Stich, auch mit null Augen, bedeutet −70 Punkte.','Null without pickup is Null Hand. Taking no tricks scores +35. A single trick, even worth zero card points, scores −70.','Null ahn Opnehmen is Null Hand. Keen Steek bringt +35 Pünkt. Een Steek, ok ahn Ogen, maakt −70.')))
+  chapter(tr('Eine Runde abrechnen','Scoring a deal','En Speel afreken'),
+    tr('Vorhand hat 22 gehalten, den Skat aufgenommen und Herz angesagt. Einschließlich Skat hat sie die beiden höchsten Trümpfe, der dritte fehlt.','Forehand held 22, picked up the skat and declared Hearts. Including the skat, forehand has the top two trumps but lacks the third.','Vorhand hett 22 holen, den Skat opnahmen un Hart anseggt. Mit den Skat sünd de twee hööchsten Trümp dor, de drüdde fehlt.'),
+    table([[solo,'58 + 7 (Skat) = 65'],[opponents,'120 − 65 = 55'],[hearts+' · '+w.with+' 2','10 × (2 + 1) = 30'],[w.won,'30 ≥ 22 → +30']]),
+    tr('Bei 60 Augen wären es −60 Punkte. Mit 90 Augen ist die Gegenpartei Schneider und der Wert steigt auf 10 × (2 + 1 + 1) = 40.','At 60 card points the score would be −60. At 90 the defenders are Schneider, so the value rises to 10 × (2 + 1 + 1) = 40.','Mit 60 Ogen geev dat −60 Pünkt. Mit 90 sünd de annern Schneider. Dat maakt 10 × (2 + 1 + 1) = 40.'),
+    example(w.over+' · '+tr('Du reizt ohne zwei bis 30 auf Herz. Im Skat liegt der höchste Trumpf, der zweite fehlt weiterhin. Jetzt spielst du mit einem. Mit 65 Augen erreichst du nur 20. Das kleinste passende Vielfache von 10 ist 30. Du verlierst 2 × 30 = 60 Punkte.','You bid 30 on Hearts without two. The skat contains the highest trump but you still lack the second. Now you play with one. With 65 card points the game is worth only 20. The smallest multiple of 10 covering the bid is 30. You lose 2 × 30 = 60 points.','Du reizt ahn twee op Hart bet 30. In’n Skat liggt de hööchste Trump, de twete fehlt noch. Nu speelst du mit een. Mit 65 Ogen is dat bloots 20 weert. För 30 verlüüst du 2 × 30 = 60 Pünkt.')),
+    tr('Im Spielblock zählen nur die Plus- und Minuspunkte des Alleinspielers. Nach jedem Spiel wechselt der Geber nach links. Eine Runde endet, wenn jeder einmal gegeben hat. Vereinbart vorab die Rundenzahl. Die höchste Summe gewinnt.','This scorepad adds or subtracts only the declarer’s game value, doubling losses. Deal passes left. A round ends when everyone has dealt once. Agree on the number of rounds beforehand. Highest total wins.','Bloots de Alleenspeler kriggt Plus oder Minus. De Neegste links gifft. Wenn elkeen eenmaal geven hett, is de Runn vörbi. Maakt vörher af, wo vele Runnen ji speelt. De hööchste Summ winnt.'))
+  chapter(tr('Fehler und Hausregeln','Mistakes and house rules','Fehlers un Huusregeln'),
+    tr('Falsch bedient oder außer der Reihe ausgespielt? Lasst die Karten liegen und klärt den Fehler sofort. Vor der Spielentscheidung verliert die verantwortliche Partei in der Regel einfach. Die andere Seite darf Weiterspielen verlangen. Für Ausnahmen und höhere Gewinnstufen siehe §§ 4.1–4.2.','Failed to follow suit or led out of turn? Keep the cards separate and resolve it immediately. Before the outcome is decided the offending side normally loses at the basic level. The other side may insist on playing on. See §§ 4.1–4.2 for exceptions and higher levels.','Verkehrt bedient oder ut de Reeg utspeelt? Laat de Koorten liggen un klärt dat glieks. Vör de Besluten verlüüst normalerwies de Siet mit den Fehler eenfach. De anner Siet kann Wiederspelen verlangen. Mehr in §§ 4.1–4.2.'),
+    tr('Keine Hinweise an den Partner geben und Augen oder Trümpfe nicht laut mitzählen. Ramsch, Kontra, Re und Bock sind Hausregeln. Der Spielblock rechnet ohne diese Zusätze und ohne Turnierboni.','Do not signal to your partner or count points or trumps aloud. Ramsch, Kontra, Re and Bock are house rules. The scorepad excludes these and tournament bonuses.','Geev dien Partner keen Tipps. Tell Ogen un Trümp nich luut. Ramsch, Kontra, Re un Bock sünd Huusregeln. De Block rekent ahn disse un ahn Turnierbonus.'))
+}
+$('outline').onclick=()=>{for(const d of $('guide').children)d.open=false}
+$('expand').onclick=()=>{for(const d of $('guide').children)d.open=true}
+
 function localize(){
   const ids=['mode','tops','result']
   const values=ids.map(id=>$(id).value)
   words=translations(state.language,state.deck==='dd')
+  ruleGuide(words,state.language)
   document.documentElement.lang=({en:'en',nds:'nds',mv:'de-AT',wi:'de-AT',ti:'de-AT',by:'bar'})[state.language] || 'de-DE'
   document.title='Skat · '+words.back.slice(2)
   document.querySelectorAll('[data-msg]').forEach(el=>el.textContent=words[el.dataset.msg])
@@ -682,7 +784,7 @@ for(const id of ['language','deck']){
 }
 
 // Only reversible actions fire on press. Keep native clicks for keyboard and assistive input.
-const instant='.choices button, nav a, #games button, #cards button, .info, #closeHelp, #none, #next, #start, .summary a, summary'
+const instant='#outline, #expand, .choices button, nav a, #games button, #cards button, .info, #closeHelp, #none, #next, #start, .summary a, summary'
 let pressed=null
 document.addEventListener('pointerdown',event=>{
   if(!event.isPrimary)return
